@@ -12,9 +12,6 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 
-
-
-
 // --- Courses ---
 export const listCoursesQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
@@ -23,7 +20,7 @@ export const listCoursesQuerySchema = z.object({
 });
 
 export const courseIdSchema = z.object({
-    id: z.coerce.number().int().positive(),
+  id: z.coerce.number().int().positive(),
 });
 export const createCourseSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
@@ -32,7 +29,39 @@ export const createCourseSchema = z.object({
   // price intentionally omitted — packages own priceMinor
 });
 
+export const courseParamsSchema = z.object({
+  courseId: z.coerce.number().int().positive(),
+});
+
+export const packageParamsSchema = courseParamsSchema.extend({
+  packageId: z.coerce.number().int().positive(),
+});
+
+export const lessonParamsSchema = packageParamsSchema.extend({
+  lessonId: z.coerce.number().int().positive(),
+});
+
 export const updateCourseSchema = createCourseSchema.partial();
+
+// --- Packages ---
+export const createPackageSchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(200),
+  termId: z.coerce.number().int().positive(),
+  priceMinor: z.coerce.number().int().positive("Price must be greater than 0"),
+  orderIndex: z.coerce.number().int().positive().optional(),
+});
+
+export const updatePackageSchema = z
+  .object({
+    title: z.string().trim().min(1, "Title is required").max(200),
+    priceMinor: z.coerce.number().int().positive("Price must be greater than 0"),
+    orderIndex: z.coerce.number().int().positive(),
+  })
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field is required",
+  });
+
 // --- Inferred TypeScript types ---
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
@@ -40,4 +69,8 @@ export type CreateCourseInput = z.infer<typeof createCourseSchema>;
 export type UpdateCourseInput = z.infer<typeof updateCourseSchema>;
 export type ListCoursesQueryInput = z.infer<typeof listCoursesQuerySchema>;
 export type courseSchemainput = z.infer<typeof courseIdSchema>;
-
+export type CourseParamsInput = z.infer<typeof courseParamsSchema>;
+export type PackageParamsInput = z.infer<typeof packageParamsSchema>;
+export type LessonParamsInput = z.infer<typeof lessonParamsSchema>;
+export type CreatePackageInput = z.infer<typeof createPackageSchema>;
+export type UpdatePackageInput = z.infer<typeof updatePackageSchema>;
