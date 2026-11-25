@@ -5,6 +5,7 @@ import userRouter from "./routes/users.js";
 import coursesRouter from "./routes/courses.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import categoriesRouter from "./routes/categories.js";
+import workspacesRouter from "./routes/workspaces.js";
 
 export function createApp() {
   const app = express();
@@ -17,6 +18,7 @@ export function createApp() {
   app.use("/users", requireAuth, userRouter);
   app.use("/categories", categoriesRouter);
   app.use("/courses", coursesRouter);
+  app.use("/spaces", workspacesRouter);
   app.get("/", (req, res) => {
     res.send("Welcome to the system!");
   });

@@ -12,6 +12,32 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 
+// --- Workspaces ---
+export const createWorkspaceSchema = z.object({
+  nameAr: z.string().trim().min(1, "Arabic name is required").max(200),
+  nameEn: z.string().trim().min(1, "English name is required").max(200),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(1, "Slug is required")
+    .max(63)
+    .regex(
+      /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/,
+      "Use letters, numbers, and hyphens; start and end with a letter or number",
+    )
+    .refine(
+      (slug) => !["www", "api", "app", "admin"].includes(slug),
+      "This workspace slug is reserved",
+    ),
+});
+
+export const updateWorkspaceSchema = createWorkspaceSchema
+  .partial()
+  .refine((data) => Object.values(data).some((value) => value !== undefined), {
+    message: "At least one field is required",
+  });
+
 // --- Courses ---
 export const listCoursesQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
@@ -65,6 +91,8 @@ export const updatePackageSchema = z
 // --- Inferred TypeScript types ---
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+export type CreateWorkspaceInput = z.infer<typeof createWorkspaceSchema>;
+export type UpdateWorkspaceInput = z.infer<typeof updateWorkspaceSchema>;
 export type CreateCourseInput = z.infer<typeof createCourseSchema>;
 export type UpdateCourseInput = z.infer<typeof updateCourseSchema>;
 export type ListCoursesQueryInput = z.infer<typeof listCoursesQuerySchema>;
