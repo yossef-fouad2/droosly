@@ -5,6 +5,7 @@ build/
 coverage/
 *.tsbuildinfo
 
+
 # --- Secrets ---
 .env
 .env.*
@@ -41,12 +42,20 @@ storage/
 
 # --- Editors / OS ---
 .kilo/
+/.claude/plugins.local/
+/.claude/settings.local.json
+.agents
+.claude
 .idea/
 .vscode/*
 !.vscode/settings.json
 .DS_Store
 Thumbs.db
 graphify-out
+docs/
+diagrams/
+
+
 
 # NOTE: apps/backend/drizzle/ is intentionally NOT ignored.
 # Migration SQL files must be committed.

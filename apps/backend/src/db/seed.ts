@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { db } from "./index.js";
-import { categories, terms } from "./schema.js";
+import { categories, gradeLevels, terms } from "./schema.js";
 import { logger } from "../lib/logger.js";
 
 const subjectData = [
@@ -130,6 +130,27 @@ const subjectData = [
   { nameEn: "Calligraphy", nameAr: "الخط العربي", slug: "calligraphy" },
   { nameEn: "Art and Design", nameAr: "الفنون والتصميم", slug: "art-design" },
 ];
+
+// School year 2026/2027. `startsAt`/`endsAt` are strings (timestamp mode: "string").
+const schoolYear = {
+  startsAt: "2026-09-01T00:00:00Z",
+  endsAt: "2027-07-01T00:00:00Z",
+};
+
+const gradeLevelData = [
+  { nameEn: "Grade 1", nameAr: "الصف الأول الابتدائي", slug: "grade-1" },
+  { nameEn: "Grade 2", nameAr: "الصف الثاني الابتدائي", slug: "grade-2" },
+  { nameEn: "Grade 3", nameAr: "الصف الثالث الابتدائي", slug: "grade-3" },
+  { nameEn: "Grade 4", nameAr: "الصف الرابع الابتدائي", slug: "grade-4" },
+  { nameEn: "Grade 5", nameAr: "الصف الخامس الابتدائي", slug: "grade-5" },
+  { nameEn: "Grade 6", nameAr: "الصف السادس الابتدائي", slug: "grade-6" },
+  { nameEn: "Grade 7", nameAr: "الصف الأول الإعدادي", slug: "grade-7" },
+  { nameEn: "Grade 8", nameAr: "الصف الثاني الإعدادي", slug: "grade-8" },
+  { nameEn: "Grade 9", nameAr: "الصف الثالث الإعدادي", slug: "grade-9" },
+  { nameEn: "Grade 10", nameAr: "الصف الأول الثانوي", slug: "grade-10" },
+  { nameEn: "Grade 11", nameAr: "الصف الثاني الثانوي", slug: "grade-11" },
+  { nameEn: "Grade 12", nameAr: "الصف الثالث الثانوي", slug: "grade-12" },
+].map((grade, index) => ({ ...grade, order: index + 1, ...schoolYear }));
 
 // Fixed dev fixtures: the first term is active in October 2026; the second is future.
 const termData = [

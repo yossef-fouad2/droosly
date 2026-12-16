@@ -10,3 +10,9 @@
 - After modifying source code, run `graphify update .` from the repository root before the final response. If the update fails, report the failure and that the graph may be stale.
 
 These rules apply throughout the repository alongside any directory-specific `AGENTS.md` instructions.
+
+## Project Skills
+
+Kilo loads the Wondel skills from `.agents/skills/`. Claude Code enables the same ten collections in `.claude/settings.json`. When updating, keep its marketplace `ref` and `skills-lock.json` on the same upstream revision.
+
+On Windows, `.\.claude\claude-local.cmd` launches Claude Code with a cache isolated to this checkout. Run `.\.claude\claude-local.cmd plugin list` to check the installed collections.

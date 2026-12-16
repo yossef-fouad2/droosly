@@ -1,0 +1,599 @@
+{
+  "version": 2,
+  "skills": {
+    "37signals-way": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/37signals-way/SKILL.md",
+      "computedHash": "bd67d5b1bb062994d9627aeaa3b76b651ec3215edcb3ed43bad3cf0b5f26b3a8",
+      "installMode": "copy"
+    },
+    "architecture-optimization": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/architecture-optimization/SKILL.md",
+      "computedHash": "4b53e1766d431aa4c96d9dc37fa0551ce9eec3f3e17bb7fb367dbfacde6511a7",
+      "installMode": "copy"
+    },
+    "blue-ocean-strategy": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/blue-ocean-strategy/SKILL.md",
+      "computedHash": "c810c61585a68fea6aeef6c800121f017db0c7fb5abc5d763c717c51d8056e72",
+      "installMode": "copy"
+    },
+    "clean-architecture": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/clean-architecture/SKILL.md",
+      "computedHash": "16c740b7d76c50c96cd007c76109c9a43ab22af7132bd434b8931c3235e45a97",
+      "installMode": "copy"
+    },
+    "clean-code": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/clean-code/SKILL.md",
+      "computedHash": "05c09cd9475e281ef08ffcc11571c50e8cb5fabfa8d6bcdb96ab2d0dbb73a61e",
+      "installMode": "copy"
+    },
+    "cold-start-problem": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/cold-start-problem/SKILL.md",
+      "computedHash": "b31b6290856cb3523d6d75365cf04a4bec1fc9de63f6b03b8edb6b02d168644f",
+      "installMode": "copy"
+    },
+    "contagious": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/contagious/SKILL.md",
+      "computedHash": "9ccfafff086d3711e604fac846cf0044a0465164dec79e04751157e7a2d61480",
+      "installMode": "copy"
+    },
+    "continuous-discovery": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/continuous-discovery/SKILL.md",
+      "computedHash": "de299e8efddb67d988630fdc6296a881f344dcb14d65c52ace0d4d3876f527b7",
+      "installMode": "copy"
+    },
+    "conversion-optimization": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/conversion-optimization/SKILL.md",
+      "computedHash": "db262d678eace5c4b26add261df2a7d72b71e9c054c11a8dc956bae8b80bb7f6",
+      "installMode": "copy"
+    },
+    "create-app": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/create-app/SKILL.md",
+      "computedHash": "38f92bf3a82b2981ae2fdf7e5d0cb9c90ce4ac6fc3df706bf52a3ee310c49cd5",
+      "installMode": "copy"
+    },
+    "create-business": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/create-business/SKILL.md",
+      "computedHash": "bdafe969d46273c6211cad05e41c4a8d85aa372bd8e91a1ea806098acb355c00",
+      "installMode": "copy"
+    },
+    "create-website": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/create-website/SKILL.md",
+      "computedHash": "f165bf4375167da877f0a8934c07607f78919f14d664e4890059104bb6f589dc",
+      "installMode": "copy"
+    },
+    "cro-methodology": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/cro-methodology/SKILL.md",
+      "computedHash": "c93e91f9387125fee2ec40fecc3b0a9e9cc28c66254df2b99c8ff8c943780557",
+      "installMode": "copy"
+    },
+    "crossing-the-chasm": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/crossing-the-chasm/SKILL.md",
+      "computedHash": "d86fffb37388a5e1875593bbd9a5ff068b75fe26af8b997de75a687146890e86",
+      "installMode": "copy"
+    },
+    "ddia-systems": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/ddia-systems/SKILL.md",
+      "computedHash": "e293a3c1abc4631e07a9b02d7f1faef8c7df99801c03abf7e58fb7352894093d",
+      "installMode": "copy"
+    },
+    "design-code-architecture": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/design-code-architecture/SKILL.md",
+      "computedHash": "98bde8fd5d54ee227b2344797a7ec59368fde2bc65b13fa6362e2be7bc7b1f98",
+      "installMode": "copy"
+    },
+    "design-everyday-things": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/design-everyday-things/SKILL.md",
+      "computedHash": "9f9c5244747d6a16c0fef27c960e96f436e4eedba17356783e905bcad2a9423f",
+      "installMode": "copy"
+    },
+    "design-sprint": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/design-sprint/SKILL.md",
+      "computedHash": "2d30a1f95b28c4b5c1cac147fef2d264bc2dda9b0eaf390873d6745e7d9773ae",
+      "installMode": "copy"
+    },
+    "domain-driven-design": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/domain-driven-design/SKILL.md",
+      "computedHash": "0f25f965b072a450ea1a0f408e0b50da4bb09256e4f37420fdde23284e7dbd55",
+      "installMode": "copy"
+    },
+    "drive-motivation": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/drive-motivation/SKILL.md",
+      "computedHash": "d1350bc78710770e586631e388e92ddc94aee5286bfa0c938297ef1c4b9f9d5d",
+      "installMode": "copy"
+    },
+    "good-strategy-bad-strategy": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/good-strategy-bad-strategy/SKILL.md",
+      "computedHash": "1112a46dc2489b23230d75c03802567b8a253480dbdec9db2ef2b00a9d749bc1",
+      "installMode": "copy"
+    },
+    "grow-app": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/grow-app/SKILL.md",
+      "computedHash": "13c3118da1d239485a7beb2e5a29fd884fc3a53946b9435fd9839be969819403",
+      "installMode": "copy"
+    },
+    "grow-business": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/grow-business/SKILL.md",
+      "computedHash": "f15780264c5116b273ca5c49d9ad810a552f80aef46b1c707660f0452ed5a193",
+      "installMode": "copy"
+    },
+    "grow-website": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/grow-website/SKILL.md",
+      "computedHash": "436a72422461f70a88e84348b2a070fdc840b2a941bba6d100d6395ba91dc568",
+      "installMode": "copy"
+    },
+    "harness-audit": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/harness-audit/SKILL.md",
+      "computedHash": "b83a4a5385f08da0957d8e0adfe1311af27d4111567c36859e9016a4a6e5b698",
+      "installMode": "copy"
+    },
+    "high-output-management": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/high-output-management/SKILL.md",
+      "computedHash": "8a6610f33b77038e86d10c2d6d40a10a004c86553b8ee5158b58b40a5999c663",
+      "installMode": "copy"
+    },
+    "high-perf-browser": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/high-perf-browser/SKILL.md",
+      "computedHash": "a6475e2acaa6bbcb0f44c2e5a3eb88d39c097d1a23514daf6c051f927ce6b155",
+      "installMode": "copy"
+    },
+    "hooked-ux": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/hooked-ux/SKILL.md",
+      "computedHash": "9f55e584f531116042217282b73a8b515d939d91047fb7b9eacc94f9c8da7789",
+      "installMode": "copy"
+    },
+    "hundred-million-offers": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/hundred-million-offers/SKILL.md",
+      "computedHash": "f0245fb5d2fecbbd8978719ae96b387ccb44e4a111d276f52901617fb4f8372d",
+      "installMode": "copy"
+    },
+    "improve-app": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/improve-app/SKILL.md",
+      "computedHash": "cc5d6d3936b2b8de9e6bc0f69d62be57ff185ab8b241425440d86249bd9f2fb8",
+      "installMode": "copy"
+    },
+    "improve-business": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/improve-business/SKILL.md",
+      "computedHash": "fdcd4ced05aaa871b43c6444959908f33a885fe546f75eed327435993dd43918",
+      "installMode": "copy"
+    },
+    "improve-code-quality": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/improve-code-quality/SKILL.md",
+      "computedHash": "283ae677f7d28bf2478067f2bf9a1cc93e3014936e8fac8c915455a7e7307dc9",
+      "installMode": "copy"
+    },
+    "improve-retention": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/improve-retention/SKILL.md",
+      "computedHash": "89c620500f4990eb82b037df65cc6ffaf26c4e76fd8d9530b48cbe867db974b8",
+      "installMode": "copy"
+    },
+    "improve-website": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/improve-website/SKILL.md",
+      "computedHash": "76c8280e7601b3c2384a07b0d5146179f2642d803a1d1e983b28dd64d73085fc",
+      "installMode": "copy"
+    },
+    "influence-psychology": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/influence-psychology/SKILL.md",
+      "computedHash": "7d5b732371be72461f6bfe6194903c96d61bb9117c7bd852c141e00dfeec6a79",
+      "installMode": "copy"
+    },
+    "inspired-product": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/inspired-product/SKILL.md",
+      "computedHash": "024c28328e419b8860b28f5fd3677b6d2c749efac08719a8a3edec60fc586486",
+      "installMode": "copy"
+    },
+    "ios-hig-design": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/ios-hig-design/SKILL.md",
+      "computedHash": "0d2cecaf97fe82431e7727ae0bef96c9e7d3fe86a15e3dec45da69370be4dc55",
+      "installMode": "copy"
+    },
+    "jobs-to-be-done": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/jobs-to-be-done/SKILL.md",
+      "computedHash": "b7a45465507c0da0ebe2ce34229addc1bf6e37a871b4a27c4aee53838c556a33",
+      "installMode": "copy"
+    },
+    "lean-analytics": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/lean-analytics/SKILL.md",
+      "computedHash": "8711419143856a53280af497a99489c3df1ce2d18ce0706786885868175ab538",
+      "installMode": "copy"
+    },
+    "lean-startup": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/lean-startup/SKILL.md",
+      "computedHash": "fce39233bde7eaddbd0feda7a29ce1146135826b7788fce5aa6e3e8d5703daaf",
+      "installMode": "copy"
+    },
+    "lean-ux": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/lean-ux/SKILL.md",
+      "computedHash": "45911d073867107720c058b562be586e6a219d1a357ef12972f42415cda214e7",
+      "installMode": "copy"
+    },
+    "made-to-stick": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/made-to-stick/SKILL.md",
+      "computedHash": "399b56e3e92c8174e01632efccca68c8872815df831f1652854886f57f6eb650",
+      "installMode": "copy"
+    },
+    "microinteractions": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/microinteractions/SKILL.md",
+      "computedHash": "b700f050fe93f71f4588d0a8ec9992c5d7476128b16fcd011268f884010d6292",
+      "installMode": "copy"
+    },
+    "mom-test": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/mom-test/SKILL.md",
+      "computedHash": "ab98b37deb30820d9c8486c7f5fc88db64040ccd90e2a567cca29655514a5bb7",
+      "installMode": "copy"
+    },
+    "monetizing-innovation": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/monetizing-innovation/SKILL.md",
+      "computedHash": "91dc67780d41ca6faf8bced898ce5af6f85c879678fd7393cb2c521a8d68ce46",
+      "installMode": "copy"
+    },
+    "negotiation": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/negotiation/SKILL.md",
+      "computedHash": "ea21ae75dc157c52c0559f0f22257a57ebe8c619eec4c3bd38ef569193c13503",
+      "installMode": "copy"
+    },
+    "obviously-awesome": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/obviously-awesome/SKILL.md",
+      "computedHash": "6f30c4c880bd043c82036e18380eea933458c08254cdcf4435856f678a8f425f",
+      "installMode": "copy"
+    },
+    "one-page-marketing": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/one-page-marketing/SKILL.md",
+      "computedHash": "7462ab1df6dd7354675eb2b752f934c273e0b5c8f62a24beb911a87c27404e38",
+      "installMode": "copy"
+    },
+    "pragmatic-programmer": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/pragmatic-programmer/SKILL.md",
+      "computedHash": "5fb5beb3a3e0405ba99092848e1090d88611e685b580a7102c538e1bd6be1e4b",
+      "installMode": "copy"
+    },
+    "predictable-revenue": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/predictable-revenue/SKILL.md",
+      "computedHash": "a22de296025f080ffe1e440b5de094e23da97025773b45c0a92979110e82751f",
+      "installMode": "copy"
+    },
+    "refactoring-patterns": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/refactoring-patterns/SKILL.md",
+      "computedHash": "d6b31d50feaf66929da92cb5f8da61af60daf76b6f1e30860d46810a674bdf98",
+      "installMode": "copy"
+    },
+    "refactoring-ui": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/refactoring-ui/SKILL.md",
+      "computedHash": "d995183dd20c1685f8eda5bc6a9f537846354589026d64bc3aac80c2e7e8ce6b",
+      "installMode": "copy"
+    },
+    "release-it": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/release-it/SKILL.md",
+      "computedHash": "f8ca4a8cb047d5a8b8e71705b606ca432db2b8de54678674ca88142fff2a7ada",
+      "installMode": "copy"
+    },
+    "remove-technical-debt": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/remove-technical-debt/SKILL.md",
+      "computedHash": "ebb06927312413f369214b75b342e7b806d144ee109b618068d764329216fa71",
+      "installMode": "copy"
+    },
+    "scorecard-marketing": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/scorecard-marketing/SKILL.md",
+      "computedHash": "0ce8d34413b2c98f930dcbf2f298583149f3c026df246747101ebda8d875f7ed",
+      "installMode": "copy"
+    },
+    "software-design-philosophy": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/software-design-philosophy/SKILL.md",
+      "computedHash": "f2f5a2f4e131cc7b8b29e05c80321b56b933ef6a00189725306a745e7b5dc122",
+      "installMode": "copy"
+    },
+    "steve-jobs-design-review": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/steve-jobs-design-review/SKILL.md",
+      "computedHash": "f4ef378ab197156d6b9ecdd0d5a992dcf0711c31428c2ea777558fdff9a23187",
+      "installMode": "copy"
+    },
+    "storybrand-messaging": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/storybrand-messaging/SKILL.md",
+      "computedHash": "85fbdaa0ca48b4c65f36a789cd4192eb6b447100edb47819a9a9e1803e31bf42",
+      "installMode": "copy"
+    },
+    "system-design": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/system-design/SKILL.md",
+      "computedHash": "4f29961f17cc7f5520383d27d66ad32ff5ce86d7f74b92b2a41536d7338b6290",
+      "installMode": "copy"
+    },
+    "team-topologies": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/team-topologies/SKILL.md",
+      "computedHash": "a3db76d33486e7a3f87b3d8e7fd49fc79155f8f602215427f02d40aa3121cc09",
+      "installMode": "copy"
+    },
+    "technical-documentation": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/technical-documentation/SKILL.md",
+      "computedHash": "f7a22ff108d1b2df3b04e318085cfd659cba1b8571e833149ddfbbc56805f56e",
+      "installMode": "copy"
+    },
+    "top-design": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/top-design/SKILL.md",
+      "computedHash": "f1ec5a378ec08a104b63fbb934956614869bbb74361cf7057943a8e6c35b2e80",
+      "installMode": "copy"
+    },
+    "traction-eos": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/traction-eos/SKILL.md",
+      "computedHash": "ad9658d25fd5ac65bcf6ac2ba2360171fa599b64f2cf9136adbd57e6491dc3c3",
+      "installMode": "copy"
+    },
+    "ux-heuristics": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/ux-heuristics/SKILL.md",
+      "computedHash": "42bf5673212445b63ec0db611cfef58429946b9038b8ba9a6d4397d6161ff93c",
+      "installMode": "copy"
+    },
+    "web-typography": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/web-typography/SKILL.md",
+      "computedHash": "dec11effdd7686fbbf0efda5e41ce2a5681a2f83b339bcec9ca41bf855b1841f",
+      "installMode": "copy"
+    },
+    "working-with-legacy-code": {
+      "source": "wondelai/skills",
+      "ref": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+      "sourceType": "github",
+      "skillPath": "plugins/wondelai-skills/skills/working-with-legacy-code/SKILL.md",
+      "computedHash": "0529400940ddf9da97f4bdf648ab5b40084e107fdd7b5d2288db258a6b4d75b0",
+      "installMode": "copy"
+    }
+  }
+}

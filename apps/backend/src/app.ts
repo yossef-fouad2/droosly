@@ -18,7 +18,7 @@ export function createApp() {
   app.use("/users", requireAuth, userRouter);
   app.use("/categories", categoriesRouter);
   app.use("/courses", coursesRouter);
-  app.use("/spaces", workspacesRouter);
+  app.use("/spaces", requireAuth, workspacesRouter);
   app.get("/", (req, res) => {
     res.send("Welcome to the system!");
   });

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { gradeLevels } from "../db/schema.js";
 
 // --- Auth ---
 export const signupSchema = z.object({
@@ -16,6 +17,7 @@ export const loginSchema = z.object({
 export const createWorkspaceSchema = z.object({
   nameAr: z.string().trim().min(1, "Arabic name is required").max(200),
   nameEn: z.string().trim().min(1, "English name is required").max(200),
+  categoryId: z.coerce.number().int().positive("A subject is required"),
   slug: z
     .string()
     .trim()
@@ -33,6 +35,7 @@ export const createWorkspaceSchema = z.object({
 });
 
 export const updateWorkspaceSchema = createWorkspaceSchema
+  .omit({ categoryId: true })
   .partial()
   .refine((data) => Object.values(data).some((value) => value !== undefined), {
     message: "At least one field is required",
@@ -42,7 +45,7 @@ export const updateWorkspaceSchema = createWorkspaceSchema
 export const listCoursesQuerySchema = z.object({
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
-  categoryId: z.coerce.number().int().positive().optional(),
+  gradeLevelId: z.coerce.number().int().positive().optional(),
 });
 
 export const courseIdSchema = z.object({
@@ -51,7 +54,7 @@ export const courseIdSchema = z.object({
 export const createCourseSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
   description: z.string().trim().min(1, "Description is required"),
-  categoryId: z.coerce.number().int().positive(),
+  gradeLevelId: z.coerce.number().int().positive(),
   // price intentionally omitted — packages own priceMinor
 });
 
@@ -80,7 +83,10 @@ export const createPackageSchema = z.object({
 export const updatePackageSchema = z
   .object({
     title: z.string().trim().min(1, "Title is required").max(200),
-    priceMinor: z.coerce.number().int().positive("Price must be greater than 0"),
+    priceMinor: z.coerce
+      .number()
+      .int()
+      .positive("Price must be greater than 0"),
     orderIndex: z.coerce.number().int().positive(),
   })
   .partial()

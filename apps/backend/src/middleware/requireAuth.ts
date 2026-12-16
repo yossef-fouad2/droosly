@@ -22,17 +22,20 @@ const requireAuth = (req: Request, _res: Response, next: NextFunction) => {
       ),
     );
   }
+  let payload;
   try {
-    const token = authHeader.slice(7);
-    const payload = jwt.verify(token, process.env.JWT_SECRET!) as {
-      id: number;
-      email: string;
-    };
-    req.userId = payload.id;
-    next();
-  } catch (err) {
+    payload = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET!);
+  } catch {
     return next(new AppError("UNAUTHENTICATED", "Invalid or expired token"));
   }
+
+  const userId: unknown = typeof payload === "string" ? undefined : payload.id;
+  if (typeof userId !== "number" || !Number.isSafeInteger(userId) || userId <= 0) {
+    return next(new AppError("UNAUTHENTICATED", "Missing or invalid user id"));
+  }
+
+  req.userId = userId;
+  return next();
 };
 
 export default requireAuth;

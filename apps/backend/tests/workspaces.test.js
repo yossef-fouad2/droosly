@@ -35,7 +35,7 @@ function stubUpdate(t, rows = []) {
   return { update, ...query };
 }
 
-test("POST /spaces", async (t) => {
+test("POST /spaces and PATCH /spaces/:slug", async (t) => {
   const server = createApp().listen(0, "127.0.0.1");
   t.after(async () => {
     await new Promise((resolve, reject) => {
@@ -54,17 +54,23 @@ test("POST /spaces", async (t) => {
     nameAr: "Arabic display name",
     nameEn: "Teacher Physics",
     slug: "teacher-physics",
+    categoryId: 3,
   };
 
-  function post(body, authorization = token) {
-    return fetch(url, {
-      method: "POST",
+  function request(method, path, body, authorization = token) {
+    return fetch(url + path, {
+      method,
+      signal: AbortSignal.timeout(5000),
       headers: {
         "Content-Type": "application/json",
         ...(authorization ? { Authorization: `Bearer ${authorization}` } : {}),
       },
       body: JSON.stringify(body),
     });
+  }
+
+  function post(body, authorization) {
+    return request("POST", "", body, authorization);
   }
 
   await t.test("creates a workspace using validated input and the token owner", async (t) => {
@@ -150,6 +156,38 @@ test("POST /spaces", async (t) => {
     const response = await post(input);
     assert.equal(response.status, 500);
     assert.equal((await response.json()).error.code, "INTERNAL");
+  });
+
+  await t.test("renames the workspace selected by URL slug and token owner", async (t) => {
+    const updated = { id: 7, ...input, slug: "new-space" };
+    const query = stubUpdate(t, [updated]);
+    const response = await request("PATCH", "/Teacher-Physics", {
+      slug: " New-Space ",
+      ownerId: 999,
+    });
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), updated);
+    assert.deepEqual(query.set.mock.calls[0].arguments[0], { slug: "new-space" });
+    const predicate = new PgDialect().sqlToQuery(query.where.mock.calls[0].arguments[0]);
+    assert.deepEqual(predicate.params, [input.slug, 42]);
+  });
+
+  await t.test("rejects unauthenticated or invalid edits before updating", async (t) => {
+    const query = stubUpdate(t);
+    const path = `/${input.slug}`;
+    const changes = { nameEn: "Updated Physics" };
+    assert.equal((await request("PATCH", path, changes, null)).status, 401);
+    assert.equal((await request("PATCH", "/-invalid", changes)).status, 400);
+    assert.equal((await request("PATCH", path, {})).status, 400);
+    assert.equal(query.update.mock.callCount(), 0);
+  });
+
+  await t.test("returns 404 when no workspace matches both slug and owner", async (t) => {
+    stubUpdate(t);
+    const response = await request("PATCH", `/${input.slug}`, { nameEn: "Updated Physics" });
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).error.code, "NOT_FOUND");
   });
 });
 

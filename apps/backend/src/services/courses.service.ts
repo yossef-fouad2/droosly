@@ -1,32 +1,37 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
-import { courses,  type NewCourse } from "../db/schema.js";
+import { courses, type NewCourse } from "../db/schema.js";
 import { AppError } from "../lib/errors.js";
-import type { CreateCourseInput, UpdateCourseInput,  } from "../validation/schemas.js";
-
-
-
-
+import type {
+  CreateCourseInput,
+  UpdateCourseInput,
+} from "../validation/schemas.js";
 
 // to avoid duplication of course columns
 const courseColumns = {
   id: courses.id,
   title: courses.title,
   description: courses.description,
-  categoryId: courses.categoryId,
+  gradeLevelId: courses.gradeLevelId,
   workspaceId: courses.workspaceId,
 };
 
 export type ListCoursesInput = {
   page: number;
   limit: number;
-  categoryId?: number | undefined;
+  gradeLevelId?: number | undefined;
 };
 
-export async function listCourses({ page, limit, categoryId }: ListCoursesInput) {
+export async function listCourses({
+  page,
+  limit,
+  gradeLevelId,
+}: ListCoursesInput) {
   const offset = (page - 1) * limit;
 
-  const whereClause = categoryId ? eq(courses.categoryId, categoryId) : undefined;
+  const whereClause = gradeLevelId
+    ? eq(courses.gradeLevelId, gradeLevelId)
+    : undefined;
 
   const items = await db
     .select(courseColumns)
@@ -57,32 +62,28 @@ export async function listCourses({ page, limit, categoryId }: ListCoursesInput)
   };
 }
 
-
-
 //get single course by id
-export async function  getCoursesByID(id: number){
+export async function getCoursesByID(id: number) {
   const [course] = await db
-  .select(courseColumns)
+    .select(courseColumns)
     .from(courses)
     .where(eq(courses.id, id))
     .limit(1);
 
-    if(!course){
-      throw new AppError("NOT_FOUND",`Course with id ${id} not found`)
-    }
-    return course;
+  if (!course) {
+    throw new AppError("NOT_FOUND", `Course with id ${id} not found`);
+  }
+  return course;
 }
-
-
 
 export async function createCourse(
   input: CreateCourseInput,
   workspaceId: number,
- ) {
+) {
   const newCourse: NewCourse = {
     title: input.title,
     description: input.description,
-    categoryId: input.categoryId,
+    gradeLevelId: input.gradeLevelId,
     workspaceId,
   };
 
@@ -91,41 +92,36 @@ export async function createCourse(
   return course;
 }
 
-export async function  updateCourse(
-  id:number,
+export async function updateCourse(
+  id: number,
   workspaceId: number,
-  input: UpdateCourseInput ) {
-   const existing = await getCoursesByID(id);
-   if(existing.workspaceId !== workspaceId){
-    throw new AppError("FORBIDDEN",`course ${id} belongs to another teacher`);
-   }
-   const [course] = await db
-   .update(courses)
-   .set(input)
-   .where(eq(courses.id, id))
-   .returning(courseColumns);
+  input: UpdateCourseInput,
+) {
+  const existing = await getCoursesByID(id);
+  if (existing.workspaceId !== workspaceId) {
+    throw new AppError("FORBIDDEN", `course ${id} belongs to another teacher`);
+  }
+  const [course] = await db
+    .update(courses)
+    .set(input)
+    .where(eq(courses.id, id))
+    .returning(courseColumns);
 
   return course;
-   
 }
 
-
-export async function deleteCourse(
-  id:number,
-  workspaceId: number,
-  ) {
-   const existing = await getCoursesByID(id);
-   if(!existing){
-      throw new AppError("FORBIDDEN",`course ${id} Not found`);
-   }   
-   if(existing.workspaceId !== workspaceId){
-    throw new AppError("FORBIDDEN",`course ${id} belongs to another teacher`);
-   }
-   const [course] = await db
-   .delete(courses)
-   .where(eq(courses.id, id))
-   .returning(courseColumns);
+export async function deleteCourse(id: number, workspaceId: number) {
+  const existing = await getCoursesByID(id);
+  if (!existing) {
+    throw new AppError("FORBIDDEN", `course ${id} Not found`);
+  }
+  if (existing.workspaceId !== workspaceId) {
+    throw new AppError("FORBIDDEN", `course ${id} belongs to another teacher`);
+  }
+  const [course] = await db
+    .delete(courses)
+    .where(eq(courses.id, id))
+    .returning(courseColumns);
 
   return course;
-   
 }

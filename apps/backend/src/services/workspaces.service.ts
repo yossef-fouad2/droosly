@@ -12,6 +12,7 @@ const workspaceColumns = {
   id: workspaces.id,
   nameAr: workspaces.nameAr,
   nameEn: workspaces.nameEn,
+  categoryId: workspaces.categoryId,
   slug: workspaces.slug,
 };
 
@@ -73,7 +74,7 @@ export async function updateWorkSpace(
     throw error;
   }
 }
-
+// returns the workspace for a given userId, if it exists
 export async function getWorkspaceByOwner(userId: number) {
   const [workspace] = await db
     .select({ id: workspaces.id, ownerId: workspaces.ownerId })
@@ -83,7 +84,15 @@ export async function getWorkspaceByOwner(userId: number) {
 
   return workspace;
 }
-
+// returns all workspaces owned by a user
+export async function getWorkspacesByOwner(userId: number) {
+  const rows = await db
+    .select(workspaceColumns)
+    .from(workspaces)
+    .where(eq(workspaces.ownerId, userId));
+  return rows;
+}
+// return the workspace by the slug for the search
 export async function getWorkspaceBySlug(slug: string) {
   const [workspace] = await db
     .select({ id: workspaces.id, ownerId: workspaces.ownerId })

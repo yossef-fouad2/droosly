@@ -19,30 +19,6 @@ export const users = pgTable("users", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const workspaces = pgTable("workspaces", {
-  id: serial("id").primaryKey(),
-  ownerId: integer("owner_id")
-    .references(() => users.id)
-    .notNull(),
-  nameEn: text("name_en").notNull(),
-  nameAr: text("name_ar").notNull(),
-  slug: text("slug").notNull().unique(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
-
-export const courses = pgTable("courses", {
-  id: serial("id").primaryKey(),
-  title: text("title").notNull(),
-  description: text("description").notNull(),
-  categoryId: integer("category_id")
-    .references(() => categories.id)
-    .notNull(),
-  workspaceId: integer("workspace_id")
-    .references(() => workspaces.id)
-    .notNull(),
-  deletedAt: timestamp("deleted_at"),
-});
-
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
   nameEn: text("name_en").notNull(),
@@ -58,6 +34,33 @@ export const gradeLevels = pgTable("grade_levels", {
   order: integer("sort_order").notNull(),
   startsAt: timestamp("starts_at", { mode: "string" }).notNull(), // or timestamptz
   endsAt: timestamp("ends_at", { mode: "string" }).notNull(), // endsAt > startsAt
+});
+
+export const workspaces = pgTable("workspaces", {
+  id: serial("id").primaryKey(),
+  ownerId: integer("owner_id")
+    .references(() => users.id)
+    .notNull(),
+  nameEn: text("name_en").notNull(),
+  nameAr: text("name_ar").notNull(),
+  categoryId: integer("category_id")
+    .references(() => categories.id)
+    .notNull(),
+  slug: text("slug").notNull().unique(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const courses = pgTable("courses", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  gradeLevelId: integer("grade_level_id")
+    .references(() => gradeLevels.id)
+    .notNull(),
+  workspaceId: integer("workspace_id")
+    .references(() => workspaces.id)
+    .notNull(),
+  deletedAt: timestamp("deleted_at"),
 });
 
 export const terms = pgTable("terms", {
@@ -113,9 +116,7 @@ export const enrollments = pgTable(
     validUntil: timestamp("valid_until").notNull(),
     status: text("status").notNull(),
   },
-  (table) => [
-    unique("userPackageUnique").on(table.userId, table.packageId),
-  ],
+  (table) => [unique("userPackageUnique").on(table.userId, table.packageId)],
 );
 
 export const packages = pgTable(
@@ -129,7 +130,7 @@ export const packages = pgTable(
       .references(() => terms.id)
       .notNull(),
     title: text("title").notNull(),
-    orderIndex: integer("order_index").notNull(),
+    orderIndex: integer("order_index"),
     priceMinor: integer("price_minor").notNull(),
     publishedAt: timestamp("published_at"),
     archivedAt: timestamp("archived_at"),
