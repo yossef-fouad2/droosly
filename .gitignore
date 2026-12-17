@@ -10,8 +10,6 @@ coverage/
 .env
 .env.*
 !.env.example
-IMPLEMENTATION_PLAN.md
-/docs
 
 # --- Logs ---
 *.log
@@ -52,7 +50,6 @@ storage/
 .DS_Store
 Thumbs.db
 graphify-out
-docs/
 diagrams/
 
 

@@ -19,7 +19,8 @@ You can build the landing page and the auth UI entirely against the contract bel
 | backend | `npm run dev` | `http://localhost:8000` |
 | frontend | `npm run dev` | `http://localhost:3000` |
 
-> ⚠️ **Port clash.** `next dev` uses **3000**. The backend `.env` currently says `PORT=3000` (the code falls back to 8000 if unset). The API must be pinned to **8000** so both run at once. (Backend task — see Blockers.)
+> The backend `.env` sets `PORT=8000` and `src/index.ts` reads `process.env.PORT`
+> (falling back to 8000), so there is no port clash with Next.js on 3000.
 
 In the frontend, put the base URL in an env var, never hardcode it:
 
@@ -189,8 +190,7 @@ export type ApiError = {
 These are on the **backend** side (ask the backend owner):
 
 1. **Enable CORS.** No `cors` middleware is registered in `apps/backend/src/app.ts`, so every browser request from `localhost:3000` will be blocked. Needs `app.use(cors({ origin: "http://localhost:3000", credentials: true }))`.
-2. **Pin the API port to 8000** (fix the `.env` `PORT=3000` clash with Next.js).
-3. **Add a "current user" endpoint** — `/users/me` is a stub returning a hardcoded message. The frontend needs it to return the logged-in `User` from the `Bearer` token, to restore a session on refresh.
+2. **Add a "current user" endpoint** — `/users/me` is a stub returning a hardcoded message. The frontend needs it to return the logged-in `User` from the `Bearer` token, to restore a session on refresh.
 4. **Decide token transport** (cookie vs header) — see §6.
 5. *(Optional)* make signup return a `token` so the UI can log the user in directly.
 

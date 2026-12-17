@@ -56,20 +56,21 @@ Re-litigating these is the exact failure mode the plan exists to stop.
 
 Each one blocks the milestone it's listed against.
 
-- **D1 — Is the dev DB disposable?** *(blocks M1; M1 replaces the migration history)*
-  "Disposable" means the **database contents** can be dropped and recreated. It does
-  **not** mean you should delete the migration files now. Keep the current `drizzle/`
-  directory until D1 is confirmed and M1 is ready. The audit found no seed data beyond
-  the 20 categories in `0008`, no fixtures, and no test DB. Everything points to
-  disposable, but confirm it first.
+- **D1 — Is the dev DB disposable?** *(blocks M1; M1 replaces the migration history)* — **Decided: yes.**
+  The dev DB contents can be dropped and recreated; there is no production or
+  deployed data. The old `drizzle/` history was replaced by one clean baseline
+  (`0000_special_gorilla_man.sql`) and verified against an empty DB. A disposable
+  DB means the migration history may be rewritten; it does not license ignoring
+  migrations. Migrations stay explicit, committed, and replayed on empty DBs.
 - **D2 — Do terms have dates?** *(blocks M1; the access model depends on it)*
   `terms` currently has only `nameEn/nameAr/slug/sort_order` — **no start or end date**.
   The entire expiry model (`validUntil` snapshot, "active term") has nothing to read.
   Decision: add `startsAt`/`endsAt` (timestamptz, `endsAt > startsAt`) to `terms`.
-- **D3 — What happens to `courses.price`?** *(blocks M1/M4)*
-  Price moves to `packages.priceMinor`. Options: (a) drop `courses.price` — catalog shows
-  "from X" computed from packages; (b) keep it as a display-only field the teacher sets.
-  Recommend **(a)**: one price source, no drift. Whichever you pick, write it down here.
+- **D3 — What happens to `courses.price`?** *(blocks M1/M4)* — **Decided: (a) drop it.**
+  A course has no price; the package is the sellable unit and the only price source
+  (`packages.priceMinor`). Courses have no `price` column or field, `createCourseSchema`
+  omits it (schemas.ts:58), and any catalog "from X" display is computed from packages
+  later. Applied in the M1 schema baseline.
 - **D4 — Token transport: `httpOnly` cookie or `Authorization: Bearer`?**
   *(blocks M3 for CORS/credentials, blocks M8 for the client)*
   Bearer is already implemented and simpler. Cookie needs CORS `credentials: true` +
@@ -84,7 +85,7 @@ Each one blocks the milestone it's listed against.
 
 No features. Clear the decisions and make the plan survive a laptop/disk accident.
 
-- [ ] Answer **D1** (disposable DB) and write the answer in §Open decisions. Do **not**
+- [x] Answer **D1** (disposable DB) and write the answer in §Open decisions. Do **not**
       delete migration files yet; this only confirms whether the database itself may
       be dropped and recreated.
 - [ ] Answer **D4** and **D5** (or explicitly defer D5 to M6).
@@ -110,7 +111,7 @@ Plan: Task 2 · Depends: M0 · Tag `m1`
 
 Model the business, then generate **one** clean baseline. Not incremental fixes.
 
-- [ ] Answer D1, D2, D3.
+- [x] Answer D1, D2, D3.
 - [ ] Add `packages`: `id`, `courseId`, `termId`, `title`, `orderIndex`, `priceMinor`
       (integer, `> 0`), `publishedAt` (nullable), `archivedAt` (nullable, **no default**),
       `createdAt`. Unique `(courseId, termId, orderIndex)`.
@@ -121,9 +122,9 @@ Model the business, then generate **one** clean baseline. Not incremental fixes.
       `termId` and derive it through the package (pick one, note it here).
 - [x] Fix `courses.deletedAt`: nullable, **no default**. It is currently
       `.notNull()` with no default (`schema.ts:43`) — every insert fails.
-- [ ] Resolve the orphaned `grade_levels` table: add `courses.gradeLevelId` or drop
+- [x] Resolve the orphaned `grade_levels` table: add `courses.gradeLevelId` or drop
       the table. It has no FK from anywhere today, so it's dead weight in the schema.
-- [ ] Apply D3 to `courses.price`.
+- [x] Apply D3 to `courses.price` (dropped; packages own the price).
 - [ ] After D1 is confirmed, preserve the current migration files in Git (commit them
       if needed), then delete the whole `drizzle/` directory and regenerate one
       baseline. This removes:
