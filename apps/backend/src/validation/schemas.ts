@@ -32,6 +32,9 @@ export const createWorkspaceSchema = z.object({
       (slug) => !["www", "api", "app", "admin"].includes(slug),
       "This workspace slug is reserved",
     ),
+  bio: z.string().trim().max(1000).optional().nullable(),
+  contactPhone: z.string().trim().max(30).optional().nullable(),
+  avatarUrl: z.url("A valid avatar URL is required").optional().nullable(),
 });
 
 export const updateWorkspaceSchema = createWorkspaceSchema

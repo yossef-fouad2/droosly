@@ -79,6 +79,7 @@ test("POST /spaces and PATCH /spaces/:slug", async (t) => {
     const response = await post({
       nameAr: `  ${input.nameAr}  `,
       nameEn: `  ${input.nameEn}  `,
+      categoryId: input.categoryId,
       slug: "  Teacher-Physics  ",
       ownerId: 999,
       id: 999,
@@ -226,6 +227,7 @@ test("updateWorkSpace", async (t) => {
       id: workspaces.id,
       nameAr: workspaces.nameAr,
       nameEn: workspaces.nameEn,
+      categoryId: workspaces.categoryId,
       slug: workspaces.slug,
     });
   });

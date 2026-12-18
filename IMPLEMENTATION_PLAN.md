@@ -114,13 +114,13 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 **Depends on:** Nothing · **Blocks:** Everything
 
 - [ ] **0.1 Confirm micro-decisions D6–D9** in §7 below (defaults are recommended — tick once confirmed).
-- [ ] **0.2 Clean up `apps/backend/src/db/schema.ts` and reset the single baseline migration:**
-  - [ ] Remove `startsAt` / `endsAt` from `gradeLevels`.
-  - [ ] Add storefront fields to `workspaces` (`bio`, `contactPhone` / WhatsApp, optional `avatarUrl`) and enforce 1 workspace per teacher (`unique(ownerId)` if D8 confirmed).
-  - [ ] Add `accessDurationDays` (nullable integer `> 0`; `null` = term end) and `joinCode` (nullable unique text) to `packages`.
-  - [ ] Add `source` (`"paymob" | "teacher_grant" | "join_code"`) and `workspaceId` (optional or derived via package) to `enrollments`.
-  - [ ] Align `packages.orderIndex` nullability cleanly between Drizzle schema and SQL.
-  - [ ] Delete `apps/backend/drizzle/` and generate **one** clean baseline migration (`npm --prefix apps/backend run db:generate`).
+- [x] **0.2 Clean up `apps/backend/src/db/schema.ts` and reset the single baseline migration:**
+  - [x] Remove `startsAt` / `endsAt` from `gradeLevels`.
+  - [x] Add storefront fields to `workspaces` (`bio`, `contactPhone` / WhatsApp, optional `avatarUrl`) and enforce 1 workspace per teacher (`unique(ownerId)` if D8 confirmed).
+  - [x] Add `accessDurationDays` (nullable integer `> 0`; `null` = term end) and `joinCode` (nullable unique text) to `packages`.
+  - [x] Add `source` (`"paymob" | "teacher_grant" | "join_code"`) and `workspaceId` (optional or derived via package) to `enrollments`.
+  - [x] Align `packages.orderIndex` nullability cleanly between Drizzle schema and SQL.
+  - [x] Delete `apps/backend/drizzle/` and generate **one** clean baseline migration (`npm --prefix apps/backend run db:generate`).
 - [ ] **0.3 Fix `apps/backend/src/db/seed.ts`:**
   - [ ] Insert `gradeLevelData` inside the seed transaction alongside `categories` and `terms`.
   - [ ] Verify on a completely empty Postgres DB: `db:migrate` → `db:seed` succeeds with zero errors.

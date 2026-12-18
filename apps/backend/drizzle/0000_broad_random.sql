@@ -10,7 +10,7 @@ CREATE TABLE "courses" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"title" text NOT NULL,
 	"description" text NOT NULL,
-	"category_id" integer NOT NULL,
+	"grade_level_id" integer NOT NULL,
 	"workspace_id" integer NOT NULL,
 	"deleted_at" timestamp
 );
@@ -27,12 +27,15 @@ CREATE TABLE "devices" (
 CREATE TABLE "enrollments" (
 	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "enrollments_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
 	"user_id" integer NOT NULL,
+	"workspace_id" integer NOT NULL,
 	"package_id" integer NOT NULL,
+	"source" text NOT NULL,
 	"enrolled_at" timestamp DEFAULT now() NOT NULL,
 	"valid_from" timestamp NOT NULL,
 	"valid_until" timestamp NOT NULL,
 	"status" text NOT NULL,
-	CONSTRAINT "userPackageUnique" UNIQUE("user_id","package_id")
+	CONSTRAINT "userPackageUnique" UNIQUE("user_id","package_id"),
+	CONSTRAINT "enrollmentsSourceValid" CHECK (source IN ('paymob', 'teacher_grant', 'join_code'))
 );
 --> statement-breakpoint
 CREATE TABLE "grade_levels" (
@@ -41,8 +44,6 @@ CREATE TABLE "grade_levels" (
 	"name_ar" text NOT NULL,
 	"slug" text NOT NULL,
 	"sort_order" integer NOT NULL,
-	"starts_at" timestamp NOT NULL,
-	"ends_at" timestamp NOT NULL,
 	CONSTRAINT "grade_levels_slug_unique" UNIQUE("slug")
 );
 --> statement-breakpoint
@@ -61,13 +62,17 @@ CREATE TABLE "packages" (
 	"course_id" integer NOT NULL,
 	"term_id" integer NOT NULL,
 	"title" text NOT NULL,
-	"order_index" integer NOT NULL,
+	"order_index" integer,
 	"price_minor" integer NOT NULL,
+	"access_duration_days" integer,
+	"join_code" text,
 	"published_at" timestamp,
 	"archived_at" timestamp,
 	"created_at" timestamp DEFAULT now() NOT NULL,
+	CONSTRAINT "packages_join_code_unique" UNIQUE("join_code"),
 	CONSTRAINT "packagesCourseTermOrderUnique" UNIQUE("course_id","term_id","order_index"),
-	CONSTRAINT "packagesPriceMinorPositive" CHECK (price_minor > 0)
+	CONSTRAINT "packagesPriceMinorNonNegative" CHECK (price_minor >= 0),
+	CONSTRAINT "packagesAccessDurationDaysPositive" CHECK (access_duration_days IS NULL OR access_duration_days > 0)
 );
 --> statement-breakpoint
 CREATE TABLE "terms" (
@@ -113,15 +118,21 @@ CREATE TABLE "workspaces" (
 	"owner_id" integer NOT NULL,
 	"name_en" text NOT NULL,
 	"name_ar" text NOT NULL,
+	"category_id" integer NOT NULL,
 	"slug" text NOT NULL,
+	"bio" text,
+	"contact_phone" text,
+	"avatar_url" text,
 	"created_at" timestamp DEFAULT now() NOT NULL,
+	CONSTRAINT "workspaces_owner_id_unique" UNIQUE("owner_id"),
 	CONSTRAINT "workspaces_slug_unique" UNIQUE("slug")
 );
 --> statement-breakpoint
-ALTER TABLE "courses" ADD CONSTRAINT "courses_category_id_categories_id_fk" FOREIGN KEY ("category_id") REFERENCES "public"."categories"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "courses" ADD CONSTRAINT "courses_grade_level_id_grade_levels_id_fk" FOREIGN KEY ("grade_level_id") REFERENCES "public"."grade_levels"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "courses" ADD CONSTRAINT "courses_workspace_id_workspaces_id_fk" FOREIGN KEY ("workspace_id") REFERENCES "public"."workspaces"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "devices" ADD CONSTRAINT "devices_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_workspace_id_workspaces_id_fk" FOREIGN KEY ("workspace_id") REFERENCES "public"."workspaces"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_package_id_packages_id_fk" FOREIGN KEY ("package_id") REFERENCES "public"."packages"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "lessons" ADD CONSTRAINT "lessons_package_id_packages_id_fk" FOREIGN KEY ("package_id") REFERENCES "public"."packages"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "lessons" ADD CONSTRAINT "lessons_video_id_videos_id_fk" FOREIGN KEY ("video_id") REFERENCES "public"."videos"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
@@ -129,4 +140,5 @@ ALTER TABLE "packages" ADD CONSTRAINT "packages_course_id_courses_id_fk" FOREIGN
 ALTER TABLE "packages" ADD CONSTRAINT "packages_term_id_terms_id_fk" FOREIGN KEY ("term_id") REFERENCES "public"."terms"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "watch_progress" ADD CONSTRAINT "watch_progress_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "watch_progress" ADD CONSTRAINT "watch_progress_lesson_id_lessons_id_fk" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "workspaces" ADD CONSTRAINT "workspaces_owner_id_users_id_fk" FOREIGN KEY ("owner_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;
+ALTER TABLE "workspaces" ADD CONSTRAINT "workspaces_owner_id_users_id_fk" FOREIGN KEY ("owner_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "workspaces" ADD CONSTRAINT "workspaces_category_id_categories_id_fk" FOREIGN KEY ("category_id") REFERENCES "public"."categories"("id") ON DELETE no action ON UPDATE no action;

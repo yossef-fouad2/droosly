@@ -32,21 +32,23 @@ export const gradeLevels = pgTable("grade_levels", {
   nameAr: text("name_ar").notNull(),
   slug: text("slug").notNull().unique(),
   order: integer("sort_order").notNull(),
-  startsAt: timestamp("starts_at", { mode: "string" }).notNull(), // or timestamptz
-  endsAt: timestamp("ends_at", { mode: "string" }).notNull(), // endsAt > startsAt
 });
 
 export const workspaces = pgTable("workspaces", {
   id: serial("id").primaryKey(),
   ownerId: integer("owner_id")
     .references(() => users.id)
-    .notNull(),
+    .notNull()
+    .unique(),
   nameEn: text("name_en").notNull(),
   nameAr: text("name_ar").notNull(),
   categoryId: integer("category_id")
     .references(() => categories.id)
     .notNull(),
   slug: text("slug").notNull().unique(),
+  bio: text("bio"),
+  contactPhone: text("contact_phone"),
+  avatarUrl: text("avatar_url"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -76,6 +78,8 @@ export const packages = pgTable(
     title: text("title").notNull(),
     orderIndex: integer("order_index"),
     priceMinor: integer("price_minor").notNull(),
+    accessDurationDays: integer("access_duration_days"),
+    joinCode: text("join_code").unique(),
     publishedAt: timestamp("published_at"),
     archivedAt: timestamp("archived_at"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -86,7 +90,11 @@ export const packages = pgTable(
       table.termId,
       table.orderIndex,
     ),
-    check("packagesPriceMinorPositive", sql`price_minor > 0`),
+    check("packagesPriceMinorNonNegative", sql`price_minor >= 0`),
+    check(
+      "packagesAccessDurationDaysPositive",
+      sql`access_duration_days IS NULL OR access_duration_days > 0`,
+    ),
   ],
 );
 
@@ -135,15 +143,27 @@ export const enrollments = pgTable(
     userId: integer("user_id")
       .references(() => users.id)
       .notNull(),
+    workspaceId: integer("workspace_id")
+      .references(() => workspaces.id)
+      .notNull(),
     packageId: integer("package_id")
       .references(() => packages.id)
+      .notNull(),
+    source: text("source")
+      .$type<"paymob" | "teacher_grant" | "join_code">()
       .notNull(),
     enrolledAt: timestamp("enrolled_at").defaultNow().notNull(),
     validFrom: timestamp("valid_from").notNull(),
     validUntil: timestamp("valid_until").notNull(),
     status: text("status").notNull(),
   },
-  (table) => [unique("userPackageUnique").on(table.userId, table.packageId)],
+  (table) => [
+    unique("userPackageUnique").on(table.userId, table.packageId),
+    check(
+      "enrollmentsSourceValid",
+      sql`source IN ('paymob', 'teacher_grant', 'join_code')`,
+    ),
+  ],
 );
 
 export const watchProgress = pgTable(
