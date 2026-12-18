@@ -63,6 +63,33 @@ export const courses = pgTable("courses", {
   deletedAt: timestamp("deleted_at"),
 });
 
+export const packages = pgTable(
+  "packages",
+  {
+    id: serial("id").primaryKey(),
+    courseId: integer("course_id")
+      .references(() => courses.id)
+      .notNull(),
+    termId: integer("term_id")
+      .references(() => terms.id)
+      .notNull(),
+    title: text("title").notNull(),
+    orderIndex: integer("order_index"),
+    priceMinor: integer("price_minor").notNull(),
+    publishedAt: timestamp("published_at"),
+    archivedAt: timestamp("archived_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    unique("packagesCourseTermOrderUnique").on(
+      table.courseId,
+      table.termId,
+      table.orderIndex,
+    ),
+    check("packagesPriceMinorPositive", sql`price_minor > 0`),
+  ],
+);
+
 export const terms = pgTable("terms", {
   id: serial().primaryKey(),
   nameEn: text("name_en").notNull(),
@@ -117,33 +144,6 @@ export const enrollments = pgTable(
     status: text("status").notNull(),
   },
   (table) => [unique("userPackageUnique").on(table.userId, table.packageId)],
-);
-
-export const packages = pgTable(
-  "packages",
-  {
-    id: serial("id").primaryKey(),
-    courseId: integer("course_id")
-      .references(() => courses.id)
-      .notNull(),
-    termId: integer("term_id")
-      .references(() => terms.id)
-      .notNull(),
-    title: text("title").notNull(),
-    orderIndex: integer("order_index"),
-    priceMinor: integer("price_minor").notNull(),
-    publishedAt: timestamp("published_at"),
-    archivedAt: timestamp("archived_at"),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-  },
-  (table) => [
-    unique("packagesCourseTermOrderUnique").on(
-      table.courseId,
-      table.termId,
-      table.orderIndex,
-    ),
-    check("packagesPriceMinorPositive", sql`price_minor > 0`),
-  ],
 );
 
 export const watchProgress = pgTable(
