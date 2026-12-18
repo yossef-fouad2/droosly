@@ -71,11 +71,14 @@ Each one blocks the milestone it's listed against.
   (`packages.priceMinor`). Courses have no `price` column or field, `createCourseSchema`
   omits it (schemas.ts:58), and any catalog "from X" display is computed from packages
   later. Applied in the M1 schema baseline.
-- **D4 — Token transport: `httpOnly` cookie or `Authorization: Bearer`?**
-  *(blocks M3 for CORS/credentials, blocks M8 for the client)*
-  Bearer is already implemented and simpler. Cookie needs CORS `credentials: true` +
-  cookie parsing server-side. Recommend **Bearer + `localStorage` for the pilot**,
-  accepting the XSS tradeoff, and revisit before real money moves.
+- **D4 — Token transport: `httpOnly` cookie or `Authorization: Bearer`?** — **Decided: `Authorization: Bearer`.**
+  The API contract is a Bearer token in the `Authorization` header for every client.
+  `httpOnly` cookies are browser-only; a future Flutter/native app has no cookie jar,
+  and cross-origin cookies add CSRF/CORS/credentials complexity for no mobile benefit.
+  Bearer is already implemented and works unchanged on web and mobile.
+  Storage is per client: web pilot uses `localStorage` (accepting the XSS tradeoff,
+  revisit before real money moves); mobile uses OS secure storage (Keychain/Keystore).
+  CORS needs only an `origin` allowlist — no `credentials: true`.
 - **D5 — Paymob merchant + fund recipient + refund policy.** *(blocks M6 go-live)*
   Not needed to start M6 against sandbox. Needed before the first real pound.
 
@@ -88,15 +91,17 @@ No features. Clear the decisions and make the plan survive a laptop/disk acciden
 - [x] Answer **D1** (disposable DB) and write the answer in §Open decisions. Do **not**
       delete migration files yet; this only confirms whether the database itself may
       be dropped and recreated.
-- [ ] Answer **D4** and **D5** (or explicitly defer D5 to M6).
-- [ ] **Fix `.gitignore`: it currently ignores `IMPLEMENTATION_PLAN.md` and `/docs`.**
+- [ ] Answer **D5** (or explicitly defer D5 to M6). D1, D3, D4 are answered.
+- [x] **Fix `.gitignore`: it currently ignores `IMPLEMENTATION_PLAN.md` and `/docs`.**
       The canonical plan is untracked — one `git clean` and it's gone. Remove those
       two lines, then `git add IMPLEMENTATION_PLAN.md MILESTONES.md` and commit.
-- [ ] Delete the 92-byte root `package-lock.json` (inert; there is no root `package.json`)
+      Done in `acf4521`: ignore lines removed, plan and docs tracked.
+- [x] Delete the 92-byte root `package-lock.json` (inert; there is no root `package.json`)
       or make the root a real workspace. Recommend deleting for now.
-- [ ] Confirm the API port story is settled: `.env` has `PORT=8000` and
+- [x] Confirm the API port story is settled: `.env` has `PORT=8000` and
       `src/index.ts:18` already reads `process.env.PORT`. Nothing to change —
       just correct the stale "port clash" note in `FRONTEND_TODO.md` §1.
+      Done in `acf4521`.
 
 **Done when:** every decision above has an answer in this file, and
 `git ls-files IMPLEMENTATION_PLAN.md` prints a path.
