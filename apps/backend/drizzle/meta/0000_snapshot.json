@@ -1,5 +1,5 @@
 {
-  "id": "f5e95ce1-1882-4ce3-9295-2a79fbbf2200",
+  "id": "63f55ad3-ee45-4007-9f67-acf5a389fc7a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -320,7 +320,7 @@
       "checkConstraints": {
         "enrollmentsSourceValid": {
           "name": "enrollmentsSourceValid",
-          "value": "source IN ('paymob', 'teacher_grant', 'join_code')"
+          "value": "source IN ('payment', 'teacher_grant', 'join_code')"
         }
       },
       "isRLSEnabled": false

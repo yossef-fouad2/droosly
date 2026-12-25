@@ -12,7 +12,7 @@ process.env.JWT_SECRET = "workspaces-route-test-secret";
 
 const { createApp } = await import("../dist/app.js");
 const { db } = await import("../dist/db/index.js");
-const { workspaces } = await import("../dist/db/schema.js");
+const { courses, workspaces } = await import("../dist/db/schema.js");
 const { updateWorkSpace } = await import("../dist/services/workspaces.service.js");
 
 function stubInsert(t, rows = []) {
@@ -174,6 +174,75 @@ test("POST /spaces and PATCH /spaces/:slug", async (t) => {
     assert.deepEqual(predicate.params, [input.slug, 42]);
   });
 
+  await t.test("GET /spaces/:slug returns public storefront without authentication", async (t) => {
+    const storefront = {
+      id: 7,
+      ...input,
+      bio: "Physics tutor",
+      contactPhone: "01000000000",
+      avatarUrl: null,
+    };
+    const courseRows = [{ id: 11, title: "Physics 3rd Secondary", description: "Mechanics", gradeLevelId: 12 }];
+    const packageRows = [{ id: 21, courseId: 11, termId: 1, title: "October", orderIndex: 1, priceMinor: 50000, accessDurationDays: 30, publishedAt: "2026-10-01T00:00:00Z" }];
+
+    let table;
+    const select = t.mock.method(db, "select", () => {
+      const query = {
+        from: (tbl) => {
+          table = tbl;
+          return query;
+        },
+        where: () => query,
+        limit: async () => (table === workspaces ? [storefront] : []),
+        orderBy: async () => (table === courses ? courseRows : packageRows),
+      };
+      return query;
+    });
+
+    const response = await request("GET", "/Teacher-Physics", undefined, null);
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      slug: storefront.slug,
+      nameAr: storefront.nameAr,
+      nameEn: storefront.nameEn,
+      categoryId: storefront.categoryId,
+      bio: storefront.bio,
+      contactPhone: storefront.contactPhone,
+      avatarUrl: storefront.avatarUrl,
+      courses: courseRows,
+      packages: packageRows,
+    });
+    assert.equal(select.mock.callCount(), 3);
+  });
+
+  await t.test("GET /spaces/:slug returns 404 for an unknown workspace", async (t) => {
+    t.mock.method(db, "select", () => ({
+      from: () => ({
+        where: () => ({ limit: async () => [] }),
+      }),
+    }));
+
+    const response = await request("GET", "/missing-space", undefined, null);
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).error.code, "NOT_FOUND");
+  });
+
+  await t.test("GET /users/me/spaces returns the authenticated teacher's workspaces", async (t) => {
+    const spaces = [{ id: 7, ...input }];
+    t.mock.method(db, "select", () => ({
+      from: () => ({ where: async () => spaces }),
+    }));
+
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/users/me/spaces`, {
+      signal: AbortSignal.timeout(5000),
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), spaces);
+  });
+
   await t.test("rejects unauthenticated or invalid edits before updating", async (t) => {
     const query = stubUpdate(t);
     const path = `/${input.slug}`;
@@ -229,6 +298,9 @@ test("updateWorkSpace", async (t) => {
       nameEn: workspaces.nameEn,
       categoryId: workspaces.categoryId,
       slug: workspaces.slug,
+      bio: workspaces.bio,
+      contactPhone: workspaces.contactPhone,
+      avatarUrl: workspaces.avatarUrl,
     });
   });
 

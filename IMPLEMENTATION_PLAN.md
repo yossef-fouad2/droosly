@@ -13,7 +13,7 @@
 Droos Hub is a **Shopify-like multi-tenant SaaS for teachers and instructors in Egypt**.
 Each teacher gets **their own isolated workspace (their own mini-platform)** where:
 
-1. **Online students** visit their teacher's workspace link, buy monthly or chapter content packages (Paymob — Egyptian cards, Vodafone Cash, InstaPay, Fawry/wallets), watch uploaded lessons, and solve quizzes/homework.
+1. **Online students** visit their teacher's workspace link, buy monthly or chapter content packages (via an Egyptian payment gateway — TBD in D5 — supporting cards, Vodafone Cash, InstaPay, Fawry/wallets), watch uploaded lessons, and solve quizzes/homework.
 2. **Offline (in-person / center) students** already pay the teacher in cash; they join their teacher's workspace group/package (via join code or teacher grant — no online checkout required) to receive and submit **quizzes and homework** (plus optional supplementary lessons).
 
 ### What Droos Hub Is NOT
@@ -35,8 +35,8 @@ Do not re-open these unless real pilot data forces a change:
     - **Fixed duration** (e.g., `accessDurationDays = 30` for monthly passes), **or**
     - **Term end** (`accessDurationDays = null` → expires at `term.endsAt`).
   - Snapshot `validUntil` onto the `enrollments` row when access is granted/purchased.
-- **Unified access (`enrollments`):** Both online Paymob buyers (`source: "paymob"`) and offline students (`source: "join_code" | "teacher_grant"`) write to the same `enrollments` table and pass through one `canAccess(userId, packageId)` check.
-- **Payments:** One-off **Paymob** checkout (sandbox first; merchant/fund-recipient/refund policy confirmed before real money).
+- **Unified access (`enrollments`):** Both online buyers (`source: "payment"`) and offline students (`source: "join_code" | "teacher_grant"`) write to the same `enrollments` table and pass through one `canAccess(userId, packageId)` check.
+- **Payments:** Provider-agnostic one-off checkout (gateway TBD in D5; sandbox first, and gateway/merchant/fund-recipient/refund policy confirmed before real money).
 - **Auth & CORS:** `Authorization: Bearer <JWT>` (already decided). `localStorage` for web pilot (revisit before live money); CORS uses an explicit origin allowlist (no `credentials: true`).
 - **Migrations:** Explicit Drizzle migrations committed to Git (`db:generate` / `db:migrate`). Never `drizzle-kit push`, never auto-migrate on app boot.
 
@@ -47,12 +47,12 @@ Do not re-open these unless real pilot data forces a change:
 | In MVP (Must Ship) | Out of MVP (Defer Post-Pilot) |
 |---|---|
 | Isolated teacher storefront (`/s/:slug`, branding, bio, subject, contact link) | Global marketplace / browse-all-teachers discovery |
-| Workspace-scoped courses & packages (draft / publish / archive) | Auto-recurring Paymob card subscriptions |
+| Workspace-scoped courses & packages (draft / publish / archive) | Auto-recurring card subscriptions |
 | Video lessons (private storage + short-lived signed playback URLs) | Encrypted HLS, FFmpeg job queue, AES-128, device caps, watermarks (`apps/backend/docs/VIDEO_PROTECTION_GUIDE.md`) |
 | MCQ quizzes (auto-graded server-side) + homework assignments (prompt/attachment + student submission + teacher score/feedback) | Native Flutter app (validate Arabic/RTL mobile web first) |
 | Offline student onboarding (package join code + teacher manual grant/revoke) | Multi-teacher centers, staff roles, custom domains |
 | Unified `canAccess` + workspace-scoped student library | Live classes, interactive whiteboards, question banks, anti-cheat timers |
-| Paymob one-off checkout + HMAC verification + atomic idempotent fulfillment | Complex analytics / parent portals |
+| One-off online checkout (gateway TBD in D5) + webhook signature verification + atomic idempotent fulfillment | Complex analytics / parent portals |
 | Thin Arabic/RTL mobile-first web app piloted with 1 real teacher + 10–20 students | |
 
 ---
@@ -66,11 +66,11 @@ Do not re-open these unless real pilot data forces a change:
 | **Phase 2** | Content engine: video lessons + quizzes & homework | Phase 1 | None | [ ] |
 | **Phase 3** | Unified `canAccess` + offline students loop | Phase 2 | None | [ ] |
 | **Phase 4** | Thin Arabic/RTL web slice + offline teacher pilot | Phases 1–3 | None | [ ] |
-| **Phase 5** | Paymob checkout & atomic idempotent fulfillment | Phase 3 | D5 (live money only; sandbox unblocked) | [ ] |
+| **Phase 5** | Online checkout & atomic idempotent fulfillment | Phase 3 | D5 (gateway choice + merchant/payout/refund policy) | [ ] |
 | **Phase 6** | Online paid pilot & post-pilot hardening | Phases 4–5 | D5 | [ ] |
 
-> **Why Phases 2–4 come before full Paymob (Phase 5):**
-> Onboarding a real Egyptian teacher with their existing **offline center students** (isolated workspace + quizzes/homework via join code) validates the core product immediately with **zero payment/legal blocker (D5)**, while building the exact `enrollments` + `canAccess` core that Paymob plugs into in Phase 5.
+> **Why Phases 2–4 come before online payments (Phase 5):**
+> Onboarding a real Egyptian teacher with their existing **offline center students** (isolated workspace + quizzes/homework via join code) validates the core product immediately with **zero payment/legal blocker (D5)**, while building the exact `enrollments` + `canAccess` core that whichever payment gateway we pick plugs into in Phase 5.
 
 ---
 
@@ -118,22 +118,22 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
   - [x] Remove `startsAt` / `endsAt` from `gradeLevels`.
   - [x] Add storefront fields to `workspaces` (`bio`, `contactPhone` / WhatsApp, optional `avatarUrl`) and enforce 1 workspace per teacher (`unique(ownerId)` if D8 confirmed).
   - [x] Add `accessDurationDays` (nullable integer `> 0`; `null` = term end) and `joinCode` (nullable unique text) to `packages`.
-  - [x] Add `source` (`"paymob" | "teacher_grant" | "join_code"`) and `workspaceId` (optional or derived via package) to `enrollments`.
+  - [x] Add `source` (`"payment" | "teacher_grant" | "join_code"`) and `workspaceId` (optional or derived via package) to `enrollments`.
   - [x] Align `packages.orderIndex` nullability cleanly between Drizzle schema and SQL.
   - [x] Delete `apps/backend/drizzle/` and generate **one** clean baseline migration (`npm --prefix apps/backend run db:generate`).
-- [ ] **0.3 Fix `apps/backend/src/db/seed.ts`:**
-  - [ ] Insert `gradeLevelData` inside the seed transaction alongside `categories` and `terms`.
-  - [ ] Verify on a completely empty Postgres DB: `db:migrate` → `db:seed` succeeds with zero errors.
-- [ ] **0.4 Fix existing endpoint bugs & cleanup:**
-  - [ ] Fix `req.validated` → `req.validated.{query,params,body}` in `src/routes/courses.ts`.
-  - [ ] Replace hardcoded `GET /users/me` in `src/routes/users.ts` with real DB lookup (safe fields only, never `passwordHash`).
-  - [ ] Route `/auth/signup` and `/auth/login` errors through `AppError` (`CONFLICT`, `INVALID_CREDENTIALS`) so every endpoint returns `{ error: { code, message, details? } }`.
-  - [ ] Remove `validate(updateCourseSchema, "body")` from `DELETE`, remove dead `if (!result) {}` / unreachable `if (!existing)`, and remove unused `bcryptjs` / `@types/bcryptjs`.
-  - [ ] Remove the global cross-teacher `GET /courses` marketplace listing.
-- [ ] **0.5 Wire CORS in `apps/backend/src/app.ts`:**
-  - [ ] Register `cors({ origin: allowedOrigins })` from `CORS_ORIGINS` env var (no `credentials: true`).
-- [ ] **0.6 Add public reference endpoints needed by courses/packages:**
-  - [ ] `GET /categories`, `GET /grade-levels`, `GET /terms`.
+- [x] **0.3 Fix `apps/backend/src/db/seed.ts`:**
+  - [x] Insert `gradeLevelData` inside the seed transaction alongside `categories` and `terms`.
+  - [x] Verify on a completely empty Postgres DB: `db:migrate` → `db:seed` succeeds with zero errors.
+- [x] **0.4 Fix existing endpoint bugs & cleanup:**
+  - [x] Fix `req.validated` → `req.validated.{query,params,body}` in `src/routes/courses.ts`.
+  - [x] Replace hardcoded `GET /users/me` in `src/routes/users.ts` with real DB lookup (safe fields only, never `passwordHash`).
+  - [x] Route `/auth/signup` and `/auth/login` errors through `AppError` (`CONFLICT`, `INVALID_CREDENTIALS`) so every endpoint returns `{ error: { code, message, details? } }`.
+  - [x] Remove `validate(updateCourseSchema, "body")` from `DELETE`, remove dead `if (!result) {}` / unreachable `if (!existing)`, and remove unused `bcryptjs` / `@types/bcryptjs`.
+  - [x] Remove the global cross-teacher `GET /courses` marketplace listing.
+- [x] **0.5 Wire CORS in `apps/backend/src/app.ts`:**
+  - [x] Register `cors({ origin: allowedOrigins })` from `CORS_ORIGINS` env var (no `credentials: true`).
+- [x] **0.6 Add public reference endpoints needed by courses/packages:**
+  - [x] `GET /categories`, `GET /grade-levels`, `GET /terms`.
 - [ ] **0.7 Baseline tests & manual check:**
   - [ ] Keep `node --test` (already working in `apps/backend/tests/`) or standardize once; add smoke tests for auth errors, `/users/me`, missing/invalid token, and unknown routes.
   - [ ] Verify empty DB → migrate → seed → boot → `signup` → `login` → `GET /users/me`.
@@ -146,12 +146,12 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 **Goal:** Any teacher signs up, creates their own branded workspace, and publishes courses & packages isolated from every other teacher.  
 **Depends on:** Phase 0
 
-- [ ] **1.1 Refactor `/spaces` routing in `apps/backend/src/app.ts` & `src/routes/workspaces.ts`:**
-  - [ ] Move `requireAuth` from router-level to route-level so storefront reads can be public.
-  - [ ] `POST /spaces` (auth): create the teacher's workspace (server sets `ownerId`; reject if teacher already owns a workspace when D8 applies; slug uniqueness → `CONFLICT`).
-  - [ ] `GET /users/me/spaces` (auth): return the authenticated teacher's workspace.
-  - [ ] `GET /spaces/:slug` (**public**): return teacher storefront branding (`nameAr`, `nameEn`, `bio`, `category`, `contactPhone`, `slug`) + **only that workspace's** active (non-deleted) courses and published (non-archived) packages.
-  - [ ] `PATCH /spaces/:slug` (auth + owner): update branding/bio/contact; wrong owner → `404`.
+- [x] **1.1 Refactor `/spaces` routing in `apps/backend/src/app.ts` & `src/routes/workspaces.ts`:**
+  - [x] Move `requireAuth` from router-level to route-level so storefront reads can be public.
+  - [x] `POST /spaces` (auth): create the teacher's workspace (server sets `ownerId`; reject if teacher already owns a workspace when D8 applies; slug uniqueness → `CONFLICT`).
+  - [x] `GET /users/me/spaces` (auth): return the authenticated teacher's workspace.
+  - [x] `GET /spaces/:slug` (**public**): return teacher storefront branding (`nameAr`, `nameEn`, `bio`, `category`, `contactPhone`, `slug`) + **only that workspace's** active (non-deleted) courses and published (non-archived) packages.
+  - [x] `PATCH /spaces/:slug` (auth + owner): update branding/bio/contact; wrong owner → `404`.
 - [ ] **1.2 Workspace-scoped courses (`/spaces/:slug/courses`):**
   - [ ] `GET /spaces/:slug/courses` (public — only non-deleted courses in `:slug`).
   - [ ] `POST /spaces/:slug/courses` (auth + owner of `:slug`).
@@ -203,17 +203,17 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 ---
 
 ### Phase 3 — Unified Access (`canAccess`) + Offline Students Loop
-**Goal:** One bulletproof entitlement service serving both offline center students (join code / teacher grant) and future Paymob buyers.  
+**Goal:** One bulletproof entitlement service serving both offline center students (join code / teacher grant) and future online buyers.  
 **Depends on:** Phase 2
 
 - [ ] **3.1 Single entitlement service `canAccess(userId, packageId, now?)`:**
-  - [ ] Verify: package is published & `archivedAt` is null + workspace active + `enrollments` row exists with `status = "active"` (regardless of whether `source` is `paymob`, `join_code`, or `teacher_grant`) + `validFrom <= now < validUntil`.
+  - [ ] Verify: package is published & `archivedAt` is null + workspace active + `enrollments` row exists with `status = "active"` (regardless of whether `source` is `payment`, `join_code`, or `teacher_grant`) + `validFrom <= now < validUntil`.
   - [ ] Helper `computeValidUntil(pkg, term, now)`: returns `now + pkg.accessDurationDays` if set, otherwise `term.endsAt`.
   - [ ] Inject `now` clock parameter for clean boundary tests.
 - [ ] **3.2 Wire `canAccess` into all Phase 2 student endpoints** (playback, lesson detail, quiz/homework submission — block direct `lessonId` bypass).
 - [ ] **3.3 Student library endpoint:**
   - [ ] `GET /users/me/enrollments` (optional `?workspaceSlug=` filter) — returns active & expired packages with `validUntil` and workspace branding.
-- [ ] **3.4 Offline student onboarding (zero Paymob dependency):**
+- [ ] **3.4 Offline student onboarding (zero payment-gateway dependency):**
   - [ ] `POST /spaces/:slug/packages/:packageId/join` — authenticated student submits the package's active `joinCode` → creates active `enrollments` row (`source: "join_code"`, snapshotted `validUntil`); reject invalid/disabled code or already-active enrollment cleanly.
   - [ ] `POST /spaces/:slug/packages/:packageId/grants` — teacher manually grants access by student email (or phone) (`source: "teacher_grant"`).
   - [ ] `DELETE /spaces/:slug/packages/:packageId/enrollments/:enrollmentId` — teacher revokes access (`status: "revoked"`).
@@ -249,27 +249,27 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 
 ---
 
-### Phase 5 — Online Payments: Paymob Checkout & Atomic Fulfillment
-**Goal:** Students buy published monthly/chapter packages online via Paymob (cards + Vodafone Cash / InstaPay / Fawry) and unlock the exact same `enrollments` + `canAccess` loop.  
-**Depends on:** Phase 3 (can be built in parallel with Phase 4 against Paymob sandbox; live money requires D5)
+### Phase 5 — Online Payments: Checkout & Atomic Fulfillment
+**Goal:** Students buy published monthly/chapter packages online via the chosen Egyptian payment gateway (cards + Vodafone Cash / InstaPay / Fawry) and unlock the exact same `enrollments` + `canAccess` loop.  
+**Depends on:** Phase 3 (choose payment gateway in D5 before wiring provider adapter; live money requires full D5)
 
-- [ ] **5.1 Confirm D5 before live EGP:** Paymob merchant account, fund recipient (platform vs. teacher payout), refund policy. *(Start on Paymob sandbox immediately.)*
+- [ ] **5.1 Confirm D5:** choose payment gateway (e.g., Paymob, Kashier, Fawry, PayTabs), merchant account, fund recipient (platform vs. teacher payout), and refund policy. *(Start on the chosen gateway's sandbox before live EGP.)*
 - [ ] **5.2 Payment schema (forward migration):**
   - [ ] `orders` (`id`, `userId`, `workspaceId`, `packageId`, `amountMinor`, `currency`, `provider`, `providerOrderId`, `status`, `snapshottedValidUntil`, `createdAt`, `updatedAt`).
   - [ ] `payment_events` (`id`, `orderId`, `providerEventId` unique, `providerTransactionId` unique, `type`, `payloadJson`, `processedAt`).
 - [ ] **5.3 Checkout initiation (`POST /spaces/:slug/packages/:packageId/checkout`):**
   - [ ] Reject unpublished/archived packages, inactive terms (if term-bound), `priceMinor <= 0`, or already actively enrolled students.
   - [ ] Snapshot package identity, `priceMinor`, currency (`EGP`), and computed `snapshottedValidUntil` server-side.
-  - [ ] Return Paymob iframe / Unified Checkout URL + `orderId`.
+  - [ ] Return provider checkout URL + `orderId`.
 - [ ] **5.4 Webhook verification & idempotent atomic fulfillment:**
-  - [ ] Verify Paymob HMAC signature + server-to-server confirmation; verify amount, currency, merchant, order, and package.
+  - [ ] Verify provider webhook signature + server-to-server confirmation; verify amount, currency, merchant, order, and package.
   - [ ] **Redirects never grant access.** Expose `GET /orders/:id` for authenticated status polling + reconciliation path for paid-but-unfulfilled orders.
-  - [ ] Single DB transaction: record payment success + insert `enrollments` row (`source: "paymob"`, `validUntil = snapshottedValidUntil`). Retries/concurrent callbacks must be strictly idempotent (never duplicate or extend `validUntil`).
+  - [ ] Single DB transaction: record payment success + insert `enrollments` row (`source: "payment"`, `validUntil = snapshottedValidUntil`). Retries/concurrent callbacks must be strictly idempotent (never duplicate or extend `validUntil`).
   - [ ] Handle refund/void events by revoking the enrollment.
 - [ ] **5.5 Payment test suite:**
-  - [ ] Spoofed HMAC rejected, tampered amount rejected, 5× duplicate callback → exactly 1 enrollment with unchanged `validUntil`, out-of-order events handled safely, DB failure mid-fulfill + retry recovers cleanly, refund revokes access.
+  - [ ] Spoofed signature rejected, tampered amount rejected, 5× duplicate callback → exactly 1 enrollment with unchanged `validUntil`, out-of-order events handled safely, DB failure mid-fulfill + retry recovers cleanly, refund revokes access.
 
-**Done when:** Paymob sandbox checkout unlocks a package in the student's library and replaying the webhook 5× leaves exactly one enrollment.
+**Done when:** Sandbox checkout unlocks a package in the student's library and replaying the webhook 5× leaves exactly one enrollment.
 
 ---
 
@@ -277,7 +277,7 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 **Goal:** Run the full paid online loop with real money, harden operational essentials, and decide what to invest in next based on real usage.  
 **Depends on:** Phases 4 & 5
 
-- [ ] **6.1 Connect Paymob checkout & order status polling into `/s/[slug]` web storefront.**
+- [ ] **6.1 Connect online checkout & order status polling into `/s/[slug]` web storefront.**
 - [ ] **6.2 Pre-revenue security & ops pass:**
   - [ ] Review JWT storage (keep `localStorage` vs. move to BFF/`httpOnly` cookie before real money).
   - [ ] Rate-limit `/auth/*`, `/join`, and `/checkout` endpoints.
@@ -299,7 +299,7 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 | **D2** | Do terms have dates? | **Decided** | **Yes** — `startsAt`/`endsAt` on `terms` only (removed from `gradeLevels`). |
 | **D3** | Where does price live? | **Decided** | **`packages.priceMinor` only** (`courses.price` dropped). |
 | **D4** | Token transport? | **Decided** | **`Authorization: Bearer`** (`localStorage` for pilot, revisit in Phase 6; no CORS `credentials: true`). |
-| **D5** | Paymob merchant, fund recipient & refund policy | **Open** | Needed before **Phase 6 live money** (does not block Phases 0–5 sandbox). |
+| **D5** | Payment gateway choice, merchant account, fund recipient & refund policy | **Open** | Gateway not chosen yet; needed before **Phase 5 adapter / Phase 6 live money** (does not block Phases 0–4). |
 | **D6** | Monthly package expiry rule | **Confirm in 0.1** | **Recommended:** per-package `accessDurationDays` (e.g., `30` days for monthly; `null` = `term.endsAt`). |
 | **D7** | Offline student onboarding | **Confirm in 0.1** | **Recommended:** package `joinCode` (shareable on WhatsApp) **plus** teacher manual grant/revoke. |
 | **D8** | Workspaces per teacher in MVP | **Confirm in 0.1** | **Recommended:** **1 workspace per teacher** (`unique(ownerId)` on `workspaces`). |

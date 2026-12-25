@@ -150,7 +150,7 @@ export const enrollments = pgTable(
       .references(() => packages.id)
       .notNull(),
     source: text("source")
-      .$type<"paymob" | "teacher_grant" | "join_code">()
+      .$type<"payment" | "teacher_grant" | "join_code">()
       .notNull(),
     enrolledAt: timestamp("enrolled_at").defaultNow().notNull(),
     validFrom: timestamp("valid_from").notNull(),
@@ -161,7 +161,7 @@ export const enrollments = pgTable(
     unique("userPackageUnique").on(table.userId, table.packageId),
     check(
       "enrollmentsSourceValid",
-      sql`source IN ('paymob', 'teacher_grant', 'join_code')`,
+      sql`source IN ('payment', 'teacher_grant', 'join_code')`,
     ),
   ],
 );

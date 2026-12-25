@@ -37,6 +37,10 @@ export const createWorkspaceSchema = z.object({
   avatarUrl: z.url("A valid avatar URL is required").optional().nullable(),
 });
 
+export const workspaceSlugParamsSchema = createWorkspaceSchema.pick({
+  slug: true,
+});
+
 export const updateWorkspaceSchema = createWorkspaceSchema
   .omit({ categoryId: true })
   .partial()

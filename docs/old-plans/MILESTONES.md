@@ -188,14 +188,14 @@ pattern on a nullable lookup will swallow a real 404 tomorrow.
 
 Plan: Task 4 · Depends: M2 · Tag `m3`
 
-- [ ] `POST /spaces` — authenticated teacher creates their own workspace.
+- [x] `POST /spaces` — authenticated teacher creates their own workspace.
       Owner and status are server-set, never from the body.
-- [ ] `GET /spaces/:slug` (public branding), `PATCH /spaces/:slug` (owner only),
+- [] `GET /spaces/:slug` (public branding), `PATCH /spaces/:slug` (owner only),
       `GET /users/me/spaces`.
-- [ ] Validate slug (format, uniqueness → `CONFLICT`), `nameEn`, `nameAr`.
-- [ ] Add CORS. Still absent from `app.ts` — the browser cannot call the API at all today.
+- [x] Validate slug (format, uniqueness → `CONFLICT`), `nameEn`, `nameAr`.
+- [x] Add CORS. Still absent from `app.ts` — the browser cannot call the API at all today.
       If D4 chose Bearer, a plain `origin` allowlist is enough; cookies need `credentials: true`.
-- [ ] Resolve ownership from the DB. Never trust a JWT claim.
+- [x] Resolve ownership from the DB. Never trust a JWT claim.
 
 **Done when:** a brand-new signup can create a space and read it back by slug; a second
 user gets `403`/`404` on the first user's space, not a success.

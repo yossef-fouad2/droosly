@@ -3,13 +3,10 @@ import {
   createCourse,
   deleteCourse,
   getCoursesByID,
-  listCourses,
   updateCourse,
 } from "../services/courses.service.js";
 import {
   courseIdSchema,
-  listCoursesQuerySchema,
-  type ListCoursesQueryInput,
   createCourseSchema,
   type CreateCourseInput,
   updateCourseSchema,
@@ -24,21 +21,13 @@ const coursesRouter = Router();
 export default coursesRouter;
 
 coursesRouter.get(
-  "/",
-  validate(listCoursesQuerySchema, "query"),
-  async (req: Request, res: Response) => {
-    const result = await listCourses(req.validated as ListCoursesQueryInput);
-    return res.status(200).json(result);
-  },
-);
-
-coursesRouter.get(
   "/:id",
   validate(courseIdSchema, "params"),
   async (req: Request, res: Response) => {
-    const result = await getCoursesByID((req.validated as { id: number }).id);
-    if (!result) {
-    }
+    const result = await getCoursesByID(
+      (req.validated!.params as { id: number }).id,
+    );
+
     return res.status(200).json(result);
   },
 );
@@ -50,7 +39,7 @@ coursesRouter.post(
   workspaceAuth,
   validate(createCourseSchema, "body"),
   async (req: Request, res: Response) => {
-    const input = req.validated as CreateCourseInput;
+    const input = req.validated!.body as CreateCourseInput;
     const course = await createCourse(input, req.workspaceId!);
     return res.status(201).json(course);
   },
@@ -81,7 +70,6 @@ coursesRouter.delete(
   requireAuth,
   workspaceAuth,
   validate(courseIdSchema, "params"),
-  validate(updateCourseSchema, "body"),
   async (req: Request, res: Response) => {
     if (req.userId === undefined) {
       throw new AppError("UNAUTHENTICATED", "Missing user id");

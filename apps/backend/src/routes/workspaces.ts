@@ -1,12 +1,15 @@
 import { Router } from "express";
 import { validate } from "../middleware/validate.js";
+import requireAuth from "../middleware/requireAuth.js";
 import {
   createWorkSpace,
+  getPublicWorkspaceBySlug,
   updateWorkSpace,
 } from "../services/workspaces.service.js";
 import {
   createWorkspaceSchema,
   updateWorkspaceSchema,
+  workspaceSlugParamsSchema,
   type CreateWorkspaceInput,
   type UpdateWorkspaceInput,
 } from "../validation/schemas.js";
@@ -14,9 +17,21 @@ import {
 const workspacesRouter = Router();
 export default workspacesRouter;
 
+// public teacher storefront
+workspacesRouter.get(
+  "/:slug",
+  validate(workspaceSlugParamsSchema, "params"),
+  async (req, res) => {
+    const { slug } = req.validated!.params as { slug: string };
+    const workspace = await getPublicWorkspaceBySlug(slug);
+    return res.status(200).json(workspace);
+  },
+);
+
 // Create a new workspace
 workspacesRouter.post(
   "/",
+  requireAuth,
   validate(createWorkspaceSchema, "body"),
   async (req, res) => {
     const userId = req.userId!;
@@ -30,7 +45,8 @@ workspacesRouter.post(
 // edit workspace
 workspacesRouter.patch(
   "/:slug",
-  validate(createWorkspaceSchema.pick({ slug: true }), "params"),
+  requireAuth,
+  validate(workspaceSlugParamsSchema, "params"),
   validate(updateWorkspaceSchema, "body"),
   async (req, res) => {
     const { slug } = req.validated!.params as { slug: string };

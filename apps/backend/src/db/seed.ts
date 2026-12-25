@@ -184,6 +184,11 @@ async function seed() {
         .insert(terms)
         .values(termData)
         .onConflictDoNothing({ target: terms.slug });
+
+      await tx
+        .insert(gradeLevels)
+        .values(gradeLevelData)
+        .onConflictDoNothing({ target: gradeLevels.slug });
     });
 
     logger.info("Subjects and terms seeded successfully.");

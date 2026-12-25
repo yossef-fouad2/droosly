@@ -35,7 +35,7 @@ CREATE TABLE "enrollments" (
 	"valid_until" timestamp NOT NULL,
 	"status" text NOT NULL,
 	CONSTRAINT "userPackageUnique" UNIQUE("user_id","package_id"),
-	CONSTRAINT "enrollmentsSourceValid" CHECK (source IN ('paymob', 'teacher_grant', 'join_code'))
+	CONSTRAINT "enrollmentsSourceValid" CHECK (source IN ('payment', 'teacher_grant', 'join_code'))
 );
 --> statement-breakpoint
 CREATE TABLE "grade_levels" (
