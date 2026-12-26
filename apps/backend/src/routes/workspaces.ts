@@ -13,9 +13,12 @@ import {
   type CreateWorkspaceInput,
   type UpdateWorkspaceInput,
 } from "../validation/schemas.js";
+import workspaceCoursesRouter from "./workspace-courses.js";
 
 const workspacesRouter = Router();
 export default workspacesRouter;
+
+workspacesRouter.use("/:slug/courses", workspaceCoursesRouter);
 
 // public teacher storefront
 workspacesRouter.get(

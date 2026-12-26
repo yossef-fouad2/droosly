@@ -3,7 +3,6 @@ import cors from "cors";
 import requireAuth from "./middleware/requireAuth.js";
 import authRouter from "./routes/auth.js";
 import userRouter from "./routes/users.js";
-import coursesRouter from "./routes/courses.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import referenceRouter from "./routes/reference.js";
 import workspacesRouter from "./routes/workspaces.js";
@@ -25,7 +24,6 @@ export function createApp() {
   app.use("/auth", authRouter);
   app.use("/users", requireAuth, userRouter);
   app.use(referenceRouter);
-  app.use("/courses", coursesRouter);
   app.use("/spaces", workspacesRouter);
   app.get("/", (req, res) => {
     res.send("Welcome to the system!");

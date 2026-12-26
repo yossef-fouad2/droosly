@@ -55,9 +55,6 @@ export const listCoursesQuerySchema = z.object({
   gradeLevelId: z.coerce.number().int().positive().optional(),
 });
 
-export const courseIdSchema = z.object({
-  id: z.coerce.number().int().positive(),
-});
 export const createCourseSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
   description: z.string().trim().min(1, "Description is required"),
@@ -77,7 +74,15 @@ export const lessonParamsSchema = packageParamsSchema.extend({
   lessonId: z.coerce.number().int().positive(),
 });
 
-export const updateCourseSchema = createCourseSchema.partial();
+export const workspaceCourseParamsSchema = workspaceSlugParamsSchema.extend(
+  courseParamsSchema.shape,
+);
+
+export const updateCourseSchema = createCourseSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field is required",
+  });
 
 // --- Packages ---
 export const createPackageSchema = z.object({
@@ -109,8 +114,7 @@ export type UpdateWorkspaceInput = z.infer<typeof updateWorkspaceSchema>;
 export type CreateCourseInput = z.infer<typeof createCourseSchema>;
 export type UpdateCourseInput = z.infer<typeof updateCourseSchema>;
 export type ListCoursesQueryInput = z.infer<typeof listCoursesQuerySchema>;
-export type courseSchemainput = z.infer<typeof courseIdSchema>;
-export type CourseParamsInput = z.infer<typeof courseParamsSchema>;
+export type CourseParamsInput = z.infer<typeof workspaceCourseParamsSchema>;
 export type PackageParamsInput = z.infer<typeof packageParamsSchema>;
 export type LessonParamsInput = z.infer<typeof lessonParamsSchema>;
 export type CreatePackageInput = z.infer<typeof createPackageSchema>;
