@@ -1,4 +1,4 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { courses, type NewCourse } from "../db/schema.js";
 import { AppError } from "../lib/errors.js";
@@ -18,20 +18,24 @@ const courseColumns = {
 
 export type ListCoursesInput = {
   page: number;
+  workspaceId: number;
   limit: number;
   gradeLevelId?: number | undefined;
 };
 
 export async function listCourses({
+  workspaceId,
   page,
   limit,
   gradeLevelId,
 }: ListCoursesInput) {
   const offset = (page - 1) * limit;
 
-  const whereClause = gradeLevelId
-    ? eq(courses.gradeLevelId, gradeLevelId)
-    : undefined;
+  const whereClause = and(
+    eq(courses.workspaceId, workspaceId),
+    isNull(courses.deletedAt),
+    gradeLevelId ? eq(courses.gradeLevelId, gradeLevelId) : undefined,
+  );
 
   const items = await db
     .select(courseColumns)
@@ -62,18 +66,12 @@ export async function listCourses({
   };
 }
 
-//get single course by id
-export async function getCoursesByID(id: number) {
-  const [course] = await db
-    .select(courseColumns)
-    .from(courses)
-    .where(eq(courses.id, id))
-    .limit(1);
-
-  if (!course) {
-    throw new AppError("NOT_FOUND", `Course with id ${id} not found`);
-  }
-  return course;
+function activeCourse(id: number, workspaceId: number) {
+  return and(
+    eq(courses.id, id),
+    eq(courses.workspaceId, workspaceId),
+    isNull(courses.deletedAt),
+  );
 }
 
 export async function createCourse(
@@ -97,31 +95,22 @@ export async function updateCourse(
   workspaceId: number,
   input: UpdateCourseInput,
 ) {
-  const existing = await getCoursesByID(id);
-  if (existing.workspaceId !== workspaceId) {
-    throw new AppError("FORBIDDEN", `course ${id} belongs to another teacher`);
-  }
   const [course] = await db
     .update(courses)
     .set(input)
-    .where(eq(courses.id, id))
+    .where(activeCourse(id, workspaceId))
     .returning(courseColumns);
 
+  if (!course) throw new AppError("NOT_FOUND", "Course not found");
   return course;
 }
 
 export async function deleteCourse(id: number, workspaceId: number) {
-  const existing = await getCoursesByID(id);
-  if (!existing) {
-    throw new AppError("FORBIDDEN", `course ${id} Not found`);
-  }
-  if (existing.workspaceId !== workspaceId) {
-    throw new AppError("FORBIDDEN", `course ${id} belongs to another teacher`);
-  }
   const [course] = await db
-    .delete(courses)
-    .where(eq(courses.id, id))
-    .returning(courseColumns);
+    .update(courses)
+    .set({ deletedAt: new Date() })
+    .where(activeCourse(id, workspaceId))
+    .returning({ id: courses.id });
 
-  return course;
+  if (!course) throw new AppError("NOT_FOUND", "Course not found");
 }

@@ -152,11 +152,11 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
   - [x] `GET /users/me/spaces` (auth): return the authenticated teacher's workspace.
   - [x] `GET /spaces/:slug` (**public**): return teacher storefront branding (`nameAr`, `nameEn`, `bio`, `category`, `contactPhone`, `slug`) + **only that workspace's** active (non-deleted) courses and published (non-archived) packages.
   - [x] `PATCH /spaces/:slug` (auth + owner): update branding/bio/contact; wrong owner → `404`.
-- [ ] **1.2 Workspace-scoped courses (`/spaces/:slug/courses`):**
-  - [ ] `GET /spaces/:slug/courses` (public — only non-deleted courses in `:slug`).
-  - [ ] `POST /spaces/:slug/courses` (auth + owner of `:slug`).
-  - [ ] `PATCH /spaces/:slug/courses/:courseId` (auth + owner; preserve omitted fields; reject empty `{}`).
-  - [ ] `DELETE /spaces/:slug/courses/:courseId` (auth + owner; soft-delete via `deletedAt`, returns `204`; hidden from public storefront, kept for owners/enrolled students).
+- [x] **1.2 Workspace-scoped courses (`/spaces/:slug/courses`):**
+  - [x] `GET /spaces/:slug/courses` (public — only non-deleted courses in `:slug`).
+  - [x] `POST /spaces/:slug/courses` (auth + owner of `:slug`).
+  - [x] `PATCH /spaces/:slug/courses/:courseId` (auth + owner; preserve omitted fields; reject empty `{}`).
+  - [x] `DELETE /spaces/:slug/courses/:courseId` (auth + owner; soft-delete via `deletedAt`, returns `204`; hidden from public storefront, kept for owners/enrolled students).
 - [ ] **1.3 Workspace-scoped packages (`/spaces/:slug/courses/:courseId/packages`):**
   - [ ] `POST` create package (validate `termId` active, `priceMinor >= 0`, optional `accessDurationDays`, unique `orderIndex` per `(courseId, termId)`).
   - [ ] `PATCH` update title / price / `orderIndex` / `accessDurationDays` (keep `courseId` and `termId` immutable).
