@@ -97,13 +97,14 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
 
 > **How each phase ends (no soft "done"):**
 > 1. Every checkbox in the phase is ticked.
-> 2. From repo root, all three pass:
+> 2. Run the backend checks from `apps/backend`. The first command works from anywhere in this checkout:
 >    ```bash
->    npm --prefix apps/backend run type-check
->    npm --prefix apps/backend run build
->    npm --prefix apps/backend test
+>    cd "$(git rev-parse --show-toplevel)/apps/backend"
+>    npm run type-check
+>    npm run build
+>    npm test
 >    ```
->    *(Plus `npm --prefix apps/webapp/frontend run build` once Phase 4 starts.)*
+>    *(Once Phase 4 starts, also run `npm run build` from `apps/webapp/frontend`.)*
 > 3. New behavior is exercised once by hand (curl / Postman / browser).
 > 4. Clean commit (and tag `p0` … `p6`).
 
@@ -120,7 +121,7 @@ Known **drift & bugs to clear in Phase 0** (do not build on top of these):
   - [x] Add `accessDurationDays` (nullable integer `> 0`; `null` = term end) and `joinCode` (nullable unique text) to `packages`.
   - [x] Add `source` (`"payment" | "teacher_grant" | "join_code"`) and `workspaceId` (optional or derived via package) to `enrollments`.
   - [x] Align `packages.orderIndex` nullability cleanly between Drizzle schema and SQL.
-  - [x] Delete `apps/backend/drizzle/` and generate **one** clean baseline migration (`npm --prefix apps/backend run db:generate`).
+  - [x] Delete `apps/backend/drizzle/` and generate **one** clean baseline migration (`npm run db:generate` from `apps/backend`).
 - [x] **0.3 Fix `apps/backend/src/db/seed.ts`:**
   - [x] Insert `gradeLevelData` inside the seed transaction alongside `categories` and `terms`.
   - [x] Verify on a completely empty Postgres DB: `db:migrate` → `db:seed` succeeds with zero errors.

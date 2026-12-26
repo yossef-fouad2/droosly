@@ -54,3 +54,11 @@ Scope queries by **both** resource identifier and workspace ownership in the `WH
 
 **Pattern:**
 Omit undefined keys (or conditionally spread `...(val ? { val } : {})`) instead of setting properties to `undefined`, and use `.nullable()` explicitly in Zod schemas when `null` is valid in Postgres.
+
+---
+
+## 6. npm paths are relative to the current directory
+
+**Trap:** Running `npm --prefix apps/backend uninstall …` inside `apps/backend` can create empty manifests in `apps/backend/apps/backend` instead of changing the real package.
+
+**Pattern:** Run `cd "$(git rev-parse --show-toplevel)/apps/backend"` first, then use plain `npm` commands without `--prefix`. Check `npm prefix` if unsure.
